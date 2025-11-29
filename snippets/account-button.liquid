@@ -29,17 +29,11 @@
         assign initial = customer.first_name | first
       endif
     -%}
-    {% comment %} <span
+    <span
       class="account-button__avatar"
       aria-hidden="true"
     >
       {{- initial -}}
-    </span> {% endcomment %}
-     <span
-      class="account-button__icon"
-      aria-hidden="true"
-    >
-      {{- 'icon-account.svg' | inline_asset_content -}}
     </span>
   {%- else -%}
     <span

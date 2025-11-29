@@ -86,7 +86,7 @@
     {{ fallback_text }}
   </div>
 {% elsif plain_text != blank %}
-<{{ element }}{% if class %} class="{{ class }}" {% endif %}{{ attributes }}>
+  <{{ element }} {{ attributes }}>
     {{ block.settings.text }}
   </{{ element }}>
 {% endif %}

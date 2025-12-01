@@ -1,0 +1,276 @@
+<!-- section/neture-benefits-secion.liquid -->
+{%- style -%}
+  .section-{{ section.id }}-margin {
+  margin-top: {{ section.settings.margin_top_desktop }}px;
+  margin-bottom: {{ section.settings.margin_bottom_desktop }}px;
+  }
+  .section-{{ section.id }}-padding {
+  padding-top: {{ section.settings.padding_top_desktop }}px;
+  padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+  }
+
+  @media screen and (max-width: 768px) {
+  .section-{{ section.id }}-margin {
+  margin-top: {{ section.settings.margin_top_mobile }}px;
+  margin-bottom: {{ section.settings.margin_bottom_mobile }}px;
+  }
+  .section-{{ section.id }}-padding {
+  padding-top: {{ section.settings.padding_top_mobile }}px;
+  padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+  }
+{%- endstyle -%}
+<section
+  class="section-{{ section.id }} py-12 lg:py-20 section-{{ section.id }}-padding section-{{ section.id }}-margin "
+  style="background-color: {{ section.settings.bg_color }}; color: {{ section.settings.text_color }};"
+>
+  <div class="mx-auto   lg:w-[98%]! w-[90%]">
+    <div class="flex flex-col  lg:flex-row gap-4!  lg:px-0 items-stretch rounded-4 overflow-hidden">
+      <!-- LEFT CONTENT -->
+      <div
+        class="flex-1 flex  justify-between lg:p-8 lg:py-2 rounded-xl flex-col lg:flex-col pt-10 pr-7 pb-[30px] pl-7 2xl:px-20 2xl:py-20 xl:2xl:py-15 gap-5! lg:gap-1
+"
+        style="background-color: {{ section.settings.left_divColor }};"
+      >
+      <!-- Bottom Text -->
+        <div class="m-auto xl:w-[90%] 2xl:w-[70%] w-full lg:min-h-[300px]">
+          {% for block in section.blocks %}
+            <div
+              class="tab-content {% unless forloop.first %}hidden{% endunless %} transition-all duration-300"
+              data-index="{{ forloop.index0 }}"
+            >
+              <p class="lg:text-[41px]! text-[30px]! italic font-normal lg:leading-[45px] leading-normal gap-10 lg:py-[35px] ">
+                {{ block.settings.bottom_text }}
+              </p>
+            </div>
+          {% endfor %}
+        </div>
+        <!-- Tab Buttons -->
+        <div class=" space-y-2 m-auto  xl:w-[90%] 2xl:w-[70%] w-full">
+          {% for block in section.blocks %}
+            <button
+              class="
+                tab-btn relative text-[#d8e0ea]  overflow-hidden  ease-in-out flex items-center lg:gap-3! gap-2! border-b border-[#6D99C0]
+                first:border-t first:border-b last:border-b-0
+                w-full pt-4 pb-6 lg:text-[24px]! tracking-wider uppercase transition-all duration-300 {% if forloop.first %}active{% endif %}
+              "
+              data-index="{{ forloop.index0 }}"
+            >
+              {% if forloop.first %}
+                <span class="w-[9px] h-[9px] rounded-full bg-[#ECABCB] inline-block"></span>
+              {% else %}
+                <span class="w-[9px] h-[9px] ml-1 rounded-full   bg-[#ECABCB] inline-block"></span>
+              {% endif %}
+              <span class="whitespace-nowrap   lg:text-[18px]! text-[16px]! font-normal leading-[29px] uppercase ">
+                {{- block.settings.tab_title -}}
+              </span>
+            </button>
+          {% endfor %}
+        </div>
+        
+      </div>
+      <!-- RIGHT IMAGE -->
+      <div class="relative flex-[1.4] rounded-[12px] overflow-hidden  lg:min-h-auto min-h-[380px]!">
+        {% for block in section.blocks %}
+          {% if block.settings.image != blank %}
+            <img
+              src="{{ block.settings.image | image_url: width: 300 }}"
+              alt=""
+              height="auto"
+              width="100%"
+              class="tab-image w-full h-full object-cover transition-opacity duration-500 {% unless forloop.first %}hidden{% endunless %}"
+              data-index="{{ forloop.index0 }}"
+            >
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .tab-btn span:first-child {
+    background-color: #ecabcb;
+    opacity: 0;
+    transform: translateX(-20px) scale(0.8);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  .tab-btn span:last-child {
+    display: inline-block;
+    transform: translateX(-8px);
+    transition: transform 0.4s ease, color 0.3s ease;
+  }
+  .tab-btn.active span:first-child {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  .tab-btn.active span:last-child {
+    transform: translateX(0);
+    font-weight: 700;
+  }
+  .tab-btn{
+     color: #6D859B; 
+  }
+  .tab-btn.active {
+    color: #14294E !important;
+    font-weight: 700;
+  }
+ .skinneed-card-image {
+  min-height: 380px;   /* choose according to your design */
+  height: 100%;
+}
+</style>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const section = document.querySelector('.section-{{ section.id }}');
+    const tabs = section.querySelectorAll('.tab-btn');
+    const images = section.querySelectorAll('.tab-image');
+    const contents = section.querySelectorAll('.tab-content');
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.classList.remove('active'));
+        images.forEach((img) => img.classList.add('hidden'));
+        contents.forEach((c) => c.classList.add('hidden'));
+        tab.classList.add('active');
+        images[index].classList.remove('hidden');
+        contents[index].classList.remove('hidden');
+      });
+    });
+  });
+</script>
+{% schema %}
+{
+  "name": "Nature Benefits Section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#224463"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "left_divColor",
+      "label": "Left container Color",
+      "default": "#e3a3a3"
+    },
+    {
+      "type": "range",
+      "id": "margin_top_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Margin Top (Desktop)",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Margin Bottom (Desktop)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Top (Desktop)",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Bottom (Desktop)",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "margin_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Margin Top (Mobile)",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Margin Bottom (Mobile)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Top (Mobile)",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Bottom (Mobile)",
+      "default": 20
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab_item",
+      "name": "Tab Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tab_title",
+          "label": "Tab Title",
+          "default": "Micro Foaming Technology"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "html",
+          "id": "bottom_text",
+          "label": "Bottom Heading",
+          "default": "Back to what’s real."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [
+    {
+      "name": "Nature Benefits Section"
+    }
+  ]
+}
+{% endschema %}

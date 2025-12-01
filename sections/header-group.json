@@ -31,11 +31,13 @@
       "block_order": [
         "announcement_BxgCk9"
       ],
+      "custom_css": [],
       "name": "t:names.announcement_bar",
       "settings": {
+        "custom_html": "Add 2+ Items <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"6\" height=\"6\" viewbox=\"0 0 6 6\" fill=\"none\">\n<circle cx=\"3\" cy=\"3\" r=\"3\" fill=\"#162A3D\"></circle>\n</svg>\nDiscount Auto-applies in Cart",
         "speed": 5,
         "section_width": "page-width",
-        "color_scheme": "scheme-4",
+        "color_scheme": "scheme-e89c70c7-71b3-4f43-8f53-943385184770",
         "divider_width": 0,
         "padding-block-start": 12,
         "padding-block-end": 12
@@ -49,8 +51,8 @@
           "static": true,
           "settings": {
             "hide_logo_on_home_page": false,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
+            "padding-block-start": 20,
+            "padding-block-end": 20,
             "padding-inline-start": 0,
             "padding-inline-end": 0
           },
@@ -80,7 +82,8 @@
         }
       },
       "custom_css": [
-        ".mega-menu .text-\\[24px\\]\\!.flex.items-center.gap-2.lg\\:gap-4,.menu-drawer__featured-content-list {display: none !important;}"
+        ".mega-menu .text-\\[24px\\]\\!.flex.items-center.gap-2.lg\\:gap-4,.menu-drawer__featured-content-list {display: none !important;}",
+        ".header__row {padding: 0px;}"
       ],
       "settings": {
         "logo_position": "left",
@@ -102,15 +105,15 @@
         "divider_width": 0,
         "divider_size": "page-width",
         "border_width": 0,
-        "color_scheme_top": "scheme-1",
+        "color_scheme_top": "scheme-6",
         "color_scheme_bottom": "",
         "color_scheme_transparent": "scheme-6",
         "enable_transparent_header_home": true,
         "home_color_scheme": "inverse",
         "enable_transparent_header_product": false,
         "product_color_scheme": "default",
-        "enable_transparent_header_collection": false,
-        "collection_color_scheme": "default"
+        "enable_transparent_header_collection": true,
+        "collection_color_scheme": "inverse"
       }
     }
   },

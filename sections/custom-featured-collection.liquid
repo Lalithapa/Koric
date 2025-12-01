@@ -1,267 +1,449 @@
+<!-- section/custom-featured-collection.liquid -->
+{%- style -%}
+  .section-{{ section.id }}-margin {
+  margin-top: {{ section.settings.margin_top_desktop }}px;
+  margin-bottom: {{ section.settings.margin_bottom_desktop }}px;
+  }
+  .section-{{ section.id }}-padding {
+  padding-top: {{ section.settings.padding_top_desktop }}px;
+  padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+  }
+
+  @media screen and (max-width: 768px) {
+  .section-{{ section.id }}-margin {
+  margin-top: {{ section.settings.margin_top_mobile }}px;
+  margin-bottom: {{ section.settings.margin_bottom_mobile }}px;
+  }
+  .section-{{ section.id }}-padding {
+  padding-top: {{ section.settings.padding_top_mobile }}px;
+  padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+  }
+{%- endstyle -%}
 {% assign coll = section.settings.collection %}
 {% assign show = section.settings.products_to_show | default: 4 %}
-<section class="py-12 md:py-16 {{ section.settings.bg_class | default: 'bg-[#294e6b]' }} text-white">
-  <div class="lg:max-w-[80%] xl:max-w-[80%] mx-auto px-4 md:px-6 max-w-[95%]">
+<section
+  class="py-12 md:py-16  text-white section-{{ section.id }}-margin section-{{ section.id }}-padding"
+  style="background-color:{{ section.settings.bg_color | default: 'bg-[#294e6b]' }}"
+>
+  <div class="mx-auto section section--page-width  ">
     <!-- Header -->
-    <div class="flex flex-col md:flex-row  md:justify-between gap-4 md:gap-8 mb-[56px] md:mb-[56px] items-center">
-
+    <div class="flex flex-col md:flex-row  md:justify-between gap-4! md:gap-8! mb-10 lg:mb-16! lg:items-center items-start px-4 lg:px-0">
       {% if section.settings.heading != blank %}
-      <h2 class="text-[#F7F5F2]  text-[38px] not-italic font-medium leading-none max-w-[450px]">
-        {{ section.settings.heading }}
-      </h2>
+        <h2 class="text-[#2A5072]! lg:text-[38px]! text-[26px]! not-italic lg:font-medium!  font-bold! lg:leading-[1.2]! leading-[1.2]! lg:max-w-[475px]">
+          {{ section.settings.heading }}
+        </h2>
       {% endif %}
       {% if section.settings.copy != blank %}
-      <p class="text-white  text-[14px] not-italic font-normal leading-normal max-w-[324px] ">{{ section.settings.copy
-        }}</p>
+        <p class="text-[#2A5072] lg:text-[16px]! text-[14px]! not-italic font-normal lg:leading-[22px] leading-[1.3] lg:font-medium lg:max-w-[330px] [word-spacing:1px]">
+          {{ section.settings.copy }}
+        </p>
       {% endif %}
       {% if section.settings.cta_label and section.settings.cta_link %}
-      <div class="md:text-right md:pt-2 lg:w-auto w-full">
-        <a href="{{ section.settings.cta_link }}"
-          class="inline-flex items-center gap-2 text-[14px] font-medium uppercase whitespace-nowrap !text-[#fff] ">
-          <span class="border-b border-white">{{ section.settings.cta_label }}</span>
-          <span aria-hidden="true">→</span>
-        </a>
-      </div>
+        <div class="md:text-right md:pt-2 lg:w-auto w-full">
+          <a
+            href="{{ section.settings.cta_link }}"
+            class="inline-flex items-center gap-2 lg:text-[16px]! text-[14px]! lg:font-medium font-bold uppercase whitespace-nowrap text-[#2A5072]! mt-5 lg:mt-0"
+          >
+            <span class="border-b border-[#2A5072] leading-none">{{ section.settings.cta_label }}</span>
+            {% comment %} <span aria-hidden="true" class="text-[17px]">→</span> {% endcomment %}
+            <svg xmlns="http://www.w3.org/2000/svg" width="11" height="7" viewBox="0 0 11 7" fill="none">
+              <path d="M0.450195 2.86384C0.201667 2.86384 0.000195324 3.06531 0.000195324 3.31384C0.000195324 3.56237 0.201667 3.76384 0.450195 3.76384V3.31384V2.86384ZM10.2684 3.63204C10.4441 3.4563 10.4441 3.17138 10.2684 2.99564L7.40461 0.131862C7.22888 -0.0438735 6.94395 -0.0438735 6.76821 0.131862C6.59248 0.307598 6.59248 0.592523 6.76821 0.768258L9.3138 3.31384L6.76821 5.85943C6.59248 6.03516 6.59248 6.32009 6.76821 6.49582C6.94395 6.67156 7.22888 6.67156 7.40461 6.49582L10.2684 3.63204ZM0.450195 3.31384V3.76384H9.9502V3.31384V2.86384H0.450195V3.31384Z" fill="#2A5072"/>
+            </svg>
+          </a>
+        </div>
       {% endif %}
     </div>
-
     {% if coll and coll.products_count > 0 %}
-    <!-- Mobile Swiper -->
-    <div class="lg:hidden">
-      <div class="swiper swiper-{{ section.id }}">
-        <div class="swiper-wrapper">
+      <!-- Desktop Grid -->
+      <div class="hidden! lg:block! lg:h-[580px]!">
+        <ul class="lg:grid grid-cols-4 gap-4! ">
           {% for product in coll.products limit: show %}
-          {% assign v = product.selected_or_first_available_variant %}
-          <div class="swiper-slide">
-            <article class="rounded-[16px] bg-[#ADD1F2] py-[12px] px-[22px]">
+            {% assign v = product.selected_or_first_available_variant %}
+            <li
+              class="
+                     card-outer rounded-2xl bg-[#fff] pt-3 pr-4 pb-[33px] pl-4 relative group
+                transform transition-all duration-500 ease-in-out shadow-[0_2px_10px_0_rgba(178,189,193,0.25)]
+                hover:scale-y-110 hover:shadow-lg max-h-[550px]
+              "
+            >
+              <div class="h-full flex flex-col gap-5! relative">
+                {% comment %} {% if product.tags contains 'bestseller' %}
+                  <span
+                    class="inline-block bg-[#EDE1DD] text-[#1E1E1E] text-[11px] font-semibold px-2.5 py-[5px] rounded-full leading-normal max-w-[75px] mb-5 white-space: nowrap"
+                  >
+                    Bestseller
+                  </span>
+                {% endif %} {% endcomment %}
+   
               {% if product.tags contains 'bestseller' %}
-              <span
-                class="inline-block bg-[#EDE1DD] text-[#1E1E1E] text-[11px] font-semibold px-[10px] py-[5px] rounded-full leading-normal">
+              <span class="inline-block bg-[#F5FFD5] text-[#1E1E1E] text-[11px] font-semibold px-2.5 py-[5px] rounded-full leading-normal max-w-[75px] mb-5 whitespace-nowrap">
                 Bestseller
               </span>
-              {% endif %}
-              <div class="rounded-xl p-4 h-full flex flex-col">
+
+            {% elsif product.tags contains 'Exclusive' %}
+              <span class="inline-block bg-[#E8D7EC] text-[#1E1E1E] text-[11px] font-semibold px-2.5 py-[5px] rounded-full leading-normal max-w-[75px] mb-5 whitespace-nowrap">
+                Exclusive
+              </span>
+
+            {% elsif product.tags contains 'Popular Choice' %}
+              <span class="inline-block bg-[#EADCD9] text-[#1E1E1E] text-[11px] font-semibold px-2.5 py-[5px] rounded-full leading-normal max-w-[100px] mb-5 whitespace-nowrap">
+                Popular Choice
+              </span>
+            {% endif %}
+
                 <a href="{{ product.url }}" class="block group text-center">
-                    <p
-                class="inline-block border border-[#2A5072] text-[#2A5072] text-[13px] font-medium px-[14px] py-[4px] mx-[4px] my-[10px] rounded-full leading-none">
-                Retinol + Vitamin E
-              </p>
-              <div
-                class=" ">
-                {% if v.compare_at_price > v.price %}
-                <span class="text-[#2A5072] text-center text-[14px] not-italic font-normal leading-normal">Yours at {{
-                  v.price | money }}</span>
-                {% endif %}
-              </div>
-                  <h3 class="text-[#2A5072]! text-[20px]! not-italic font-medium! leading-normal max-w-[450px]">
-                  {{ product.title | escape |truncatewords: 4}}</h3>
-                  
-                 
-                  <div class="overflow-hidden flex items-center justify-center ">
-                    {{
-                    product.featured_image
-                    | image_url: width: 740
-                    | image_tag:
-                    loading: 'lazy',
-                    class: 'h-full w-full object-contain '
-                    }}
+                  <p
+                    class="inline-block border border-[#2A5072] text-[#2A5072] text-[13px] font-normal px-3.5 py-1 mx-1 mb-[18px] rounded-full leading-none"
+                  >
+                    Retinol + Vitamin E
+                  </p>
+
+                  <h3 class="text-[#2A5072]! text-[20px]! not-italic  max-w-[450px]   font-bold! leading-normal mb-0">
+                    {{ product.title | escape | truncatewords: 4 }}
+                  </h3>
+                  <div class="opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity duration-500 mb-[34px] mt-1">
+                    {% if v.compare_at_price > v.price %}
+                      <span class="text-[#2A5072] text-center  text-[14px]! font-bold! leading-normal">
+                        Only for {{ v.price | money_without_trailing_zeros }}
+
+                      </span>
+                    {% endif %}
+                  </div>
+
+                  <div class="relative group flex items-center justify-center overflow-hidden  mb-4 w-full h-[200px] ">
+                    {% assign main_img = product.metafields.custom.product_card_image_at_home %}
+                    {% assign hover_img = product.metafields.custom.product_card_image_at_home_second %}
+
+                    <!-- FIRST IMAGE (default) -->
+                    {% if main_img != blank %}
+                      {{
+                        main_img
+                        | image_url: width: 740
+                        | image_tag:
+                          loading: 'lazy',
+                          class: 'absolute inset-0 m-auto h-full w-auto object-contain transition-opacity duration-300 group-hover:opacity-0 block h-full object-contain w-[200px]! '
+                      }}
+                    {% endif %}
+
+                    <!-- SECOND IMAGE (hover) -->
+                    {% if hover_img != blank %}
+                      {{
+                        hover_img
+                        | image_url: width: 740
+                        | image_tag:
+                          loading: 'lazy',
+                          class: 'absolute inset-0 m-auto h-full w-auto object-contain opacity-0 transition-opacity duration-300 group-hover:opacity-100 block h-full object-contain w-[200px]! '
+                      }}
+                    {% endif %}
                   </div>
                 </a>
 
-                <div class="mt-auto">
-
-              <div class="mt-auto">
-
                 {% assign v = product.selected_or_first_available_variant %}
                 {% if v and v.available %}
-                {% assign can_add_to_cart = true %}
-                {% assign add_to_cart_text = 'products.product.add_to_cart' | t %}
+                  {% assign can_add_to_cart = true %}
+                  {% assign add_to_cart_text = 'products.product.add_to_cart' | t %}
                 {% else %}
-                {% assign can_add_to_cart = false %}
-                {% assign add_to_cart_text = 'products.product.sold_out' | t %}
+                  {% assign can_add_to_cart = false %}
+                  {% assign add_to_cart_text = 'products.product.sold_out' | t %}
                 {% endif %}
-
                 {%- assign product_form_id = 'BuyButtons-ProductForm-'
-                | append: section.id
-                | append: '-'
-                | append: product.id
+                  | append: section.id
+                  | append: '-'
+                  | append: product.id
                 -%}
-
-                <product-form-component data-section-id="{{ section.id }}" data-product-id="{{ product.id }}"
-                  data-product-url="{{ product.url }}" on:submit="/handleSubmit"
-                  data-quantity-default="{% if v.quantity_rule.min %}{{ v.quantity_rule.min }}{% else %}1{% endif %}">
+                <product-form-component
+                  data-section-id="{{ section.id }}"
+                  data-product-id="{{ product.id }}"
+                  data-product-url="{{ product.url }}"
+                  on:submit="/handleSubmit"
+                  data-quantity-default="{% if v.quantity_rule.min %}{{ v.quantity_rule.min }}{% else %}1{% endif %}"
+                >
                   {%- form 'product', product, id: product_form_id, data-type: 'add-to-cart-form' -%}
-                  <input type="hidden" name="id" ref="variantId" value="{{ v.id }}">
-                   <div class="atc-wrap">
-            {%
-              render 'add-to-cart-button',
-              can_add_to_cart: can_add_to_cart,
-              add_to_cart_text: add_to_cart_text,
-              product: product,
-              icon_only_on_mobile: true,
-              id: 'atc-' | append: product.id
-            %}
-          </div>
+                    <input type="hidden" name="id" ref="variantId" value="{{ v.id }}">
+                    <div class="atc-wrap  relative">
+                      {%
+                        render 'add-to-cart-button',
+                        can_add_to_cart: can_add_to_cart,
+                        add_to_cart_text: add_to_cart_text,
+                        product: product,
+                        icon_only_on_mobile: true,
+                        id: 'atc-' | append: product.id
+                      %}
+                    </div>
                   {%- endform -%}
                 </product-form-component>
-                
+
+                <p class="text-[#2A5072]! text-[12px]! not-italic font-medium leading-normal text-center">
+                  {{ product.metafields.custom.product_features }}
+                </p>
               </div>
-              <p class="text-[#2A5072]! text-[10.5px]! not-italic font-normal leading-normal text-center">{{ product.metafields.custom.product_features }}</p>
-            </div>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% else %}
+      <p class="text-white/80 text-sm">Select a collection in section settings.</p>
+    {% endif %}
+  </div>
+  <!-- Mobile Swiper -->
+  <div class="lg:hidden mt-6">
+    <div class="swiper swiper-{{ section.id }} overflow-y-visible!">
+
+      <div class="swiper-wrapper relative overflow-visible!">
+        {% for product in coll.products limit: show %}
+          {% assign v = product.selected_or_first_available_variant %}
+          <div class="swiper-slide relative scale-[0.99] opacity-[0.65] transition-all duration-[350ms] ease-in-out">
+            <article class="rounded-2xl   bg-white pt-2 pr-2 pb-6 pl-2  shadow-[0_2px_10px_0_rgba(178,189,193,0.25)]">
+              {% if product.tags contains 'bestseller' %}
+              <span class="inline-block bg-[#F5FFD5] text-[#1E1E1E] text-[11px] font-semibold px-2.5 py-[5px] rounded-full leading-normal max-w-[75px] mb-5 whitespace-nowrap">
+                Bestseller
+              </span>
+
+            {% elsif product.tags contains 'Exclusive' %}
+              <span class="inline-block bg-[#E8D7EC] text-[#1E1E1E] text-[11px] font-semibold px-2.5 py-[5px] rounded-full leading-normal max-w-[75px] mb-5 whitespace-nowrap">
+                Exclusive
+              </span>
+
+            {% elsif product.tags contains 'Popular Choice' %}
+              <span class="inline-block bg-[#EADCD9] text-[#1E1E1E] text-[11px] font-semibold px-2.5 py-[5px] rounded-full leading-normal max-w-[100px] mb-5 whitespace-nowrap">
+                Popular Choice
+              </span>
+            {% endif %}
+              <div class="rounded-xl  h-full flex flex-col gap-[8px]!">
+                <a href="{{ product.url }}" class="block group text-center">
+                  <p
+                    class="inline-block border border-[#2A5072] text-[#2A5072] text-[13px] font-normal px-3.5 py-1 mx-1 my-4 rounded-full leading-none"
+                  >
+                    Retinol + Vitamin E
+                  </p>
+
+                  <h3 class="text-[#2A5072]! text-[20px]!  not-italic font-semibold! leading-normal ">
+                    {{ product.title | escape | truncatewords: 3 }}
+                  </h3>
+                  <div class="mt-1">
+                    {% if v.compare_at_price > v.price %}
+                      <span class="text-[#2A5072] text-center  text-[14px]! not-italic font-bold leading-[12px]"
+                        >Only for {{ v.price | money_without_trailing_zeros }}
+
+                      </span>
+                    {% endif %}
+                  </div>
+                  <div class="flex items-center justify-center overflow-visible mt-1.5">
+                    {% if product.metafields.custom.product_card_image_at_home != blank %}
+                      {{
+                        product.metafields.custom.product_card_image_at_home
+                        | image_url: width: 740
+                        | image_tag: loading: 'lazy', class: 'block h-full w-[185px]! lg:w-full object-contain '
+                      }}
+                    {% else %}
+                      {{
+                        product.featured_image
+                        | image_url: width: 740
+                        | image_tag: loading: 'lazy', class: 'block h-full w-[185px]! lg:w-full object-contain'
+                      }}
+                    {% endif %}
+                  </div>
+                </a>
+                <div class="mt-auto">
+                  <div class="mt-auto">
+                    {% assign v = product.selected_or_first_available_variant %}
+                    {% if v and v.available %}
+                      {% assign can_add_to_cart = true %}
+                      {% assign add_to_cart_text = 'products.product.add_to_cart' | t %}
+                    {% else %}
+                      {% assign can_add_to_cart = false %}
+                      {% assign add_to_cart_text = 'products.product.sold_out' | t %}
+                    {% endif %}
+
+                    {%- assign product_form_id = 'BuyButtons-ProductForm-'
+                      | append: section.id
+                      | append: '-'
+                      | append: product.id
+                    -%}
+
+                    <product-form-component
+                      data-section-id="{{ section.id }}"
+                      data-product-id="{{ product.id }}"
+                      data-product-url="{{ product.url }}"
+                      on:submit="/handleSubmit"
+                      data-quantity-default="{% if v.quantity_rule.min %}{{ v.quantity_rule.min }}{% else %}1{% endif %}"
+                    >
+                      {%- form 'product', product, id: product_form_id, data-type: 'add-to-cart-form' -%}
+                        <input type="hidden" name="id" ref="variantId" value="{{ v.id }}">
+                        <div class="atc-wrap mt-[12px] relative">
+                          {%
+                            render 'add-to-cart-button',
+                            can_add_to_cart: can_add_to_cart,
+                            add_to_cart_text: add_to_cart_text,
+                            product: product,
+                            icon_only_on_mobile: true,
+                            id: 'atc-' | append: product.id
+                          %}
+                        </div>
+                      {%- endform -%}
+                    </product-form-component>
+                  </div>
+                  <p class="text-[#2A5072]! text-[10.5px]! not-italic font-normal leading-normal text-center mt-4">
+                    {{ product.metafields.custom.product_features }}
+                  </p>
+                </div>
               </div>
             </article>
           </div>
-          {% endfor %}
-        </div>
-
-        <!-- Swiper Controls -->
-        <div class="mt-4 flex items-center justify-between">
-          <div class="swiper-pagination"></div>
-
-        </div>
+        {% endfor %}
+      </div>
+      <div class="mt-4 flex items-center justify-between">
+        <div class="swiper-pagination hidden"></div>
       </div>
     </div>
-    <!-- Desktop Grid -->
-    <div class="hidden! lg:block!">
-      <ul class="lg:grid grid-cols-4 gap-6 ">
-        {% for product in coll.products limit: show %}
-        {% assign v = product.selected_or_first_available_variant %}
-        <li class="card-outer rounded-[16px] bg-[#ADD1F2] py-[12px] px-[22px] relative group
-           transform transition-all duration-500 ease-in-out 
-           hover:scale-y-110 hover:shadow-lg ">
-          <div class="h-full flex flex-col">
-            {% if product.tags contains 'bestseller' %}
-            <span
-              class="inline-block bg-[#EDE1DD] text-[#1E1E1E] text-[11px] font-semibold px-[10px] py-[5px] rounded-full leading-normal max-w-[75px]">
-              Bestseller
-            </span>
-            {% endif %}
-            <a href="{{ product.url }}" class="block group text-center">
-
-              <p
-                class="inline-block border border-[#2A5072] text-[#2A5072] text-[13px] font-medium px-[14px] py-[4px] mx-[4px] my-[10px] rounded-full leading-none">
-                Retinol + Vitamin E
-              </p>
-              <div
-                class="hidden! group-hover:block! translate-y-2 group-hover:translate-y-0 transition-transform duration-500 ease-in-out">
-                {% if v.compare_at_price > v.price %}
-                <span class="text-[#2A5072] text-center text-[14px] not-italic font-normal leading-normal">Yours at {{
-                  v.price | money }}</span>
-                {% endif %}
-              </div>
-              <h3 class="text-[#2A5072]! text-[20px]! not-italic  max-w-[450px]   font-bold leading-normal">{{
-                product.title | escape |truncatewords: 4}}</h3>
-
-              <div class="  overflow-hidden  flex items-center justify-center">
-                {{
-                product.featured_image
-                | image_url: width: 740
-                | image_tag:
-                loading: 'lazy',
-                class: 'h-full w-full object-contain'
-                }}
-              </div>
-            </a>
-
-
-              <div class="">
-
-                {% assign v = product.selected_or_first_available_variant %}
-                {% if v and v.available %}
-                {% assign can_add_to_cart = true %}
-                {% assign add_to_cart_text = 'products.product.add_to_cart' | t %}
-                {% else %}
-                {% assign can_add_to_cart = false %}
-                {% assign add_to_cart_text = 'products.product.sold_out' | t %}
-                {% endif %}
-
-                {%- assign product_form_id = 'BuyButtons-ProductForm-'
-                | append: section.id
-                | append: '-'
-                | append: product.id
-                -%}
-
-                <product-form-component data-section-id="{{ section.id }}" data-product-id="{{ product.id }}"
-                  data-product-url="{{ product.url }}" on:submit="/handleSubmit"
-                  data-quantity-default="{% if v.quantity_rule.min %}{{ v.quantity_rule.min }}{% else %}1{% endif %}">
-                  {%- form 'product', product, id: product_form_id, data-type: 'add-to-cart-form' -%}
-                  <input type="hidden" name="id" ref="variantId" value="{{ v.id }}">
-                   <div class="atc-wrap">
-            {%
-              render 'add-to-cart-button',
-              can_add_to_cart: can_add_to_cart,
-              add_to_cart_text: add_to_cart_text,
-              product: product,
-              icon_only_on_mobile: true,
-              id: 'atc-' | append: product.id
-            %}
-          </div>
-                  {%- endform -%}
-                </product-form-component>
-
-              </div>
-
-          <p class="text-[#2A5072]! text-[10.5px]! not-italic font-normal leading-normal text-center">{{ product.metafields.custom.product_features }}</p>
-
-          </div>
-        </li>
-        {% endfor %}
-      </ul>
-    </div>
-
-    {% else %}
-    <p class="text-white/80 text-sm">Select a collection in section settings.</p>
-    {% endif %}
   </div>
-
-  <!-- Swiper init (mobile only) -->
-  <script defer>
-    document.addEventListener('DOMContentLoaded', () => {
-      const root = document.querySelector('.swiper-{{ section.id }}');
-      if (!root) return;
-      const mq = window.matchMedia('(max-width: 1023px)');
-      function setup() {
-        if (mq.matches && !root._swiper) {
-          root._swiper = new Swiper(root, {
-            slidesPerView: 1.15,
-            spaceBetween: 16,
-            pagination: { el: root.querySelector('.swiper-pagination'), clickable: true },
-            navigation: {
-              nextEl: root.querySelector('.swiper-next-{{ section.id }}'),
-              prevEl: root.querySelector('.swiper-prev-{{ section.id }}'),
-            },
-          });
-        } else if (!mq.matches && root._swiper) {
-          root._swiper.destroy(true, true);
-          root._swiper = null;
-        }
-      }
-      setup();
-      mq.addEventListener('change', setup);
-    });
-  </script>
 </section>
+<style>
+  .swiper-{{ section.id }} .swiper-slide-active {
+    transform: scale(1.1) !important;  
+    opacity: 1;
+    z-index: 20;
+  }
+</style>
+
+
+<script defer>
+  document.addEventListener('DOMContentLoaded', () => {
+    const root = document.querySelector('.swiper-{{ section.id }}');
+    if (!root) return;
+    const mq = window.matchMedia('(max-width: 1023px)');
+    function setup() {
+      if (mq.matches && !root._swiper) {
+        root._swiper = new Swiper(root, {
+          slidesPerView: 1.3,   
+          spaceBetween: 22,
+          centeredSlides: true,
+          loop: false,
+          grabCursor: true,
+          pagination: { el: root.querySelector('.swiper-pagination'), clickable: true },
+          navigation: {
+            nextEl: root.querySelector('.swiper-next-{{ section.id }}'),
+            prevEl: root.querySelector('.swiper-prev-{{ section.id }}'),
+          },
+        });
+      } else if (!mq.matches && root._swiper) {
+        root._swiper.destroy(true, true);
+        root._swiper = null;
+      }
+    }
+    setup();
+    mq.addEventListener('change', setup);
+  });
+</script>
 
 {% schema %}
 {
-"name": "Collection Cards (Swiper)",
-"settings": [
-{ "type": "collection", "id": "collection", "label": "Collection" },
-{
-"type": "range",
-"id": "products_to_show",
-"label": "Products to show",
-"min": 2,
-"max": 12,
-"step": 1,
-"default": 4
-},
-{ "type": "text", "id": "heading", "label": "Heading", "default": "Good skin starts\nwith a good cleanse" },
-{ "type": "textarea", "id": "copy", "label": "Right side copy" },
-{ "type": "text", "id": "cta_label", "label": "CTA label" },
-{ "type": "url", "id": "cta_link", "label": "CTA link" },
-{ "type": "text", "id": "text-area", "label": "CTA label" }
-],
-"presets": [{ "name": "Collection Cards (Swiper)", "category": "Products" }]
+  "name": "Collection Cards (Swiper)",
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#294e6b"
+    },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Good skin starts\nwith a good cleanse" },
+    { "type": "textarea", "id": "copy", "label": "Right side copy" },
+    { "type": "text", "id": "cta_label", "label": "CTA label" },
+    { "type": "url", "id": "cta_link", "label": "CTA link" },
+    { "type": "text", "id": "text-area", "label": "CTA label" },
+
+    {
+      "type": "range",
+      "id": "margin_top_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Margin Top (Desktop)",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Margin Bottom (Desktop)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Top (Desktop)",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Bottom (Desktop)",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "margin_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Margin Top (Mobile)",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Margin Bottom (Mobile)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Top (Mobile)",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Bottom (Mobile)",
+      "default": 20
+    }
+  ],
+  "presets": [{ "name": "Collection Cards (Swiper)", "category": "Products" }]
 }
 {% endschema %}

@@ -1,0 +1,51 @@
+{% if product.metafields.custom.product_benefits_label != blank %}
+<div class="w-full bg-[#F9F7F4] max-w-[1180px]">
+    <!-- Grid -->
+    <div class="d-grid place-content-start overflow-auto snap-x grid-flow-col auto-cols-max gap-2! [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+      <!-- All Cards -->
+      {% for text in product.metafields.custom.product_benefits_label.value %}
+            <div class="snap-start w-max h-full whitespace-nowrap rounded-xs border border-[#ABABAB] object-contain px-2.5 py-[5px] text-black font-[Groteska] text-[12px]" >
+                {{ text }}
+            </div>
+      {% endfor %}
+    </div>
+  </div>
+{% endif %} 
+{% schema %}
+{
+  "name": "Product Label",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Label",
+      "category": "t:categories.product"
+    }
+  ]
+}
+{% endschema %}

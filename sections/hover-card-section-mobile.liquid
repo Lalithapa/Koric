@@ -1,0 +1,166 @@
+<!--section/hover-card-section.liquid-->
+{%- style -%}
+  @media (max-width: 768px) {
+    
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+  }
+{%- endstyle -%}
+{% schema %}
+{
+  "name": "hover card mobile",
+  "class": "hover-card-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by skin need" },
+    { "type": "text", "id": "subtext", "label": "Subtext", "default": "Each Koric bar is powered by micro-foaming technology and clinically backed actives." },
+    { "type": "url", "id": "cta_url", "label": "Header link URL" },
+    { "type": "text", "id": "cta_label", "label": "Header link label (desktop)", "default": "browse all" },
+    { "type": "text", "id": "cta_label_mobile", "label": "Header link label (mobile)", "default": "BROWSE ALL" },
+    { "type": "range", "id": "padding_top_mobile", "min": 0, "max": 100, "step": 2, "unit": "px", "label": "Padding Top (Mobile)", "default": 20 },
+    { "type": "range", "id": "padding_bottom_mobile", "min": 0, "max": 100, "step": 2, "unit": "px", "label": "Padding Bottom (Mobile)", "default": 20 }
+  ],
+  "blocks": [
+    {
+      "type": "product_card",
+      "name": "Product Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Product Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Product Title",
+          "default": "ALPHA ARBUTIN"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Visibly fades tan and uneven tone while revealing a brighter, more even complexion"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "VIEW PRODUCTS"
+        }
+         
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "hover card mobile ",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}
+
+<section class="rounded-t-[32px] bg-white korean-cleansing lg:hidden! md:hidden! block! section-{{ section.id }}-padding ">
+    <div class="">
+      <!-- Header -->
+    <div class="mx-auto section section--page-width">
+    <div class=" px-5! md:px-6 flex flex-col gap-5! ">
+      <div>
+        <span class="inline-block mb-[23px] rounded-[50px] bg-[#F9BDF9] shadow-[0_1px_1px_0_rgba(192,178,178,0.25)] px-4 py-[6px] text-[#2A5072] text-[12px]! font-medium tracking-wide">{{'Less foam. More care'}}</span>
+      {% if section.settings.heading != blank %}
+        <h2 class="text-[26px]! lg:text-[38px]! lg:font-medium font-bold! leading-normal text-[#2A5072]! capitalize!">
+          {{ section.settings.heading }}
+        </h2>
+      {% endif %}
+      </div>
+      {% if section.settings.subtext != blank %}
+        <p class="max-w-[324px] lg:text-[17px]! text-[14px]! font-normal leading-[1.1] text-[#2A5072] [word-spacing:1px]">
+          {{ section.settings.subtext }}
+        </p>
+      {% endif %}
+
+      <div class="md:justify-self-end">
+        {% if section.settings.cta_url != blank and section.settings.cta_label != blank %}
+          <a
+            href="{{ section.settings.cta_url }}"
+            class="inline-flex items-center gap-2 text-[16px]! lg:font-medium font-bold uppercase tracking-wide text-[#2A5072]! underline  "
+          >
+            <span class="underline">{{ section.settings.cta_label }}</span>
+            {% comment %} <span aria-hidden="true" class="text-[16px]!">→</span> {% endcomment %}
+             <svg xmlns="http://www.w3.org/2000/svg" width="11" height="7" viewBox="0 0 11 7" fill="none">
+            <path d="M0.450195 2.86372C0.201667 2.86372 0.000195324 3.06519 0.000195324 3.31372C0.000195324 3.56225 0.201667 3.76372 0.450195 3.76372V3.31372V2.86372ZM10.2684 3.63192C10.4441 3.45618 10.4441 3.17126 10.2684 2.99552L7.40461 0.13174C7.22888 -0.0439956 6.94395 -0.0439956 6.76821 0.13174C6.59248 0.307476 6.59248 0.592401 6.76821 0.768136L9.3138 3.31372L6.76821 5.85931C6.59248 6.03504 6.59248 6.31997 6.76821 6.4957C6.94395 6.67144 7.22888 6.67144 7.40461 6.4957L10.2684 3.63192ZM0.450195 3.31372V3.76372H9.9502V3.31372V2.86372H0.450195V3.31372Z" fill="#2A5072"/>
+            </svg>
+          </a>
+        {% endif %}
+      </div>
+    </div>
+</div>
+<div class="mt-10 relative">
+  <!-- Swiper container -->
+  <div class="swiper koreanSwiper px-4 md:px-0">
+    <div class="swiper-wrapper">
+      {% for block in section.blocks %}
+        <div class="swiper-slide "> 
+          <div class="relative rounded-xl overflow-hidden shadow-md mx-auto">
+            {% if block.settings.image != blank %}
+              <img
+                src="{{ block.settings.image | image_url: width: 600 }}"
+                alt="{{ block.settings.title }}"
+                class="w-full h-[380px] object-cover"
+                width="100%"
+                height="auto"
+              >
+            {% endif %}
+            <div class="absolute inset-0"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-5 z-10">
+              <div>
+                <p class="text-[#232323] text-[14px]! font-bold leading-normal uppercase">
+                  {{ block.settings.title }}
+                </p>
+                <p class="text-[#595959] text-[12px]! font-normal leading-[1.3] mt-2 max-w-[190px]">
+                  {{ block.settings.description }}
+                </p>
+              </div>
+
+              {% if block.settings.button_link != blank %}
+                <a
+                  href="{{ block.settings.button_link }}"
+                  class="block bg-[#ADD1F2] text-[#2A5072] text-center whitespace-nowrap text-[12px] font-bold leading-normal uppercase py-[9px] px-20 rounded-full mt-6"
+                >
+                  {{ block.settings.button_text }}
+                </a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+</div>
+</section>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const swiper = new Swiper(".koreanSwiper", {
+    slidesPerView: 1.3,
+    spaceBetween: 16,
+    grabCursor: true,
+    slidesOffsetBefore: 16,
+    slidesOffsetAfter: 16,
+    breakpoints: {
+      768: {
+        slidesOffsetBefore: 0,
+        slidesOffsetAfter: 0,
+        spaceBetween: 20,
+      },
+    },
+  });
+});
+</script>

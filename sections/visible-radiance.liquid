@@ -14,6 +14,7 @@
         {{ section.settings.heading | default: 'Visible radiance in<br>just 7 days' }}
       </p>
 
+
       {% if section.settings.link_url != blank and section.settings.link_label != blank %}
         <a href="{{ section.settings.link_url }}"
            class="flex items-center text-[16px] font-semibold! tracking-wide text-white! underline! decoration-white! underline-offset-4! hover:opacity-90">
@@ -168,7 +169,7 @@
       "settings": [
         { "type": "text", "id": "badge", "label": "Badge (e.g. '7 days')", "default": "7 days" },
         { "type": "text", "id": "title", "label": "Title", "default": "Visibly Brightens Skin" },
-        { "type": "textarea", "id": "desc", "label": "Description (multi-line allowed)", "default": "Reduces tan and dullness\nInstantly improves clarity and softness\nSkin feels smoother and refreshed" }
+        { "type": "richtext", "id": "desc", "label": "Description", "default": "<p>SubText</p>" }
       ]
     }
   ],

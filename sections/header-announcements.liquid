@@ -32,9 +32,12 @@
       {% render 'slideshow-arrows', icon_style: 'chevron' %}
     {% endif %}
 
-    <div class="announcement-bar__slides">
+    {% comment %} <div class="announcement-bar__slides">
       {% content_for 'blocks' %}
-    </div>
+    </div> {% endcomment %}
+     <div class="custom_html_text flex items-center gap-[12px]!  text-[#273E64]!  text-[16px]! font-medium leading-[20px] capitaliz">
+      {{section.settings.custom_html}}
+    </div> 
   </announcement-bar-component>
 </aside>
 
@@ -48,6 +51,7 @@
     flex-direction: row;
     align-items: center;
     position: relative;
+    justify-content: center;
 
     @media screen and (max-width: 749px) {
       grid-column: 1 / -1;
@@ -61,7 +65,10 @@
     max-width: 680px;
     margin-inline: auto;
   }
-
+  
+  .custom_html_text svg{
+    margin: auto;
+  }
   .announcement-bar__slides > * {
     grid-area: stack;
   }
@@ -111,7 +118,14 @@
   .announcement-bar__slide {
     place-content: center;
   }
-
+   .announcement-bar__text{
+    color: #162A3D;
+font-size: 16px;
+font-style: normal;
+font-weight: 400;
+line-height: normal;
+text-transform: capitalize;
+   }
   .announcement-bar__text:first-child {
     margin: 0;
   }
@@ -125,15 +139,13 @@
 {% schema %}
 {
   "name": "t:names.announcement_bar",
-  "blocks": [
-    {
-      "type": "_announcement"
-    }
-  ],
-  "enabled_on": {
-    "groups": ["header"]
-  },
+
   "settings": [
+    {
+      "type": "html",
+      "id": "custom_html",
+      "label": "Custom HTML Content"
+    },
     {
       "type": "range",
       "id": "speed",
@@ -204,6 +216,17 @@
       "default": 15
     }
   ],
+
+  "blocks": [
+    {
+      "type": "_announcement"
+    }
+  ],
+
+  "enabled_on": {
+    "groups": ["header"]
+  },
+
   "presets": [
     {
       "name": "t:names.announcement_bar",

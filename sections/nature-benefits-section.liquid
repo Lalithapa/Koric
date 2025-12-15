@@ -28,8 +28,7 @@
     <div class="flex flex-col  lg:flex-row gap-4!  lg:px-0 items-stretch rounded-4 overflow-hidden">
       <!-- LEFT CONTENT -->
       <div
-        class="flex-1 flex  justify-between lg:p-8 lg:py-2 rounded-xl flex-col lg:flex-col pt-10 pr-7 pb-[30px] pl-7 2xl:px-20 2xl:py-20 xl:2xl:py-15 gap-5! lg:gap-1
-"
+        class="flex-1 flex justify-between lg:p-8 lg:py-2 rounded-xl flex-col lg:flex-col pt-10 pr-7 pb-[30px] pl-7 2xl:px-20 2xl:py-20 xl:2xl:py-15 gap-10.5! lg:gap-1 left-fixed-height"
         style="background-color: {{ section.settings.left_divColor }};"
       >
       <!-- Bottom Text -->
@@ -39,7 +38,7 @@
               class="tab-content {% unless forloop.first %}hidden{% endunless %} transition-all duration-300"
               data-index="{{ forloop.index0 }}"
             >
-              <p class="lg:text-[41px]! text-[30px]! italic font-normal lg:leading-[45px] leading-normal gap-10 lg:py-[35px] ">
+              <p class="lg:text-[40px]! text-[30px]! italic font-normal lg:leading-[45px] leading-normal gap-10 xl:pt-[80px] ">
                 {{ block.settings.bottom_text }}
               </p>
             </div>
@@ -50,27 +49,27 @@
           {% for block in section.blocks %}
             <button
               class="
-                tab-btn relative text-[#d8e0ea]  overflow-hidden  ease-in-out flex items-center lg:gap-3! gap-2! border-b border-[#6D99C0]
+                tab-btn btn-{{ forloop.index }} relative text-[#d8e0ea]  overflow-hidden  ease-in-out flex items-center  lg:gap-3! gap-2! border-b border-[#6D99C0]
                 first:border-t first:border-b last:border-b-0
-                w-full pt-4 pb-6 lg:text-[24px]! tracking-wider uppercase transition-all duration-300 {% if forloop.first %}active{% endif %}
+                w-full m-0 pt-4 pb-6 lg:text-[24px]! tracking-wider uppercase transition-all duration-300 {% if forloop.first %}active{% endif %}
               "
               data-index="{{ forloop.index0 }}"
             >
               {% if forloop.first %}
-                <span class="w-[9px] h-[9px] rounded-full bg-[#ECABCB] inline-block"></span>
+                <span class="w-[9px] h-[9px] rounded-full bg-[#E174AA] inline-block"></span>
               {% else %}
-                <span class="w-[9px] h-[9px] ml-1 rounded-full   bg-[#ECABCB] inline-block"></span>
+                <span class="w-[9px] h-[9px] ml-1 rounded-full   bg-[#E174AA] inline-block"></span>
               {% endif %}
-              <span class="whitespace-nowrap   lg:text-[18px]! text-[16px]! font-normal leading-[29px] uppercase ">
+              <span class="lg:whitespace-nowrap   lg:text-[18px]! text-[16px]! font-normal leading-[29px] uppercase text-left lg:text-center">
                 {{- block.settings.tab_title -}}
               </span>
             </button>
           {% endfor %}
-        </div>
-        
+        </div>       
       </div>
       <!-- RIGHT IMAGE -->
-      <div class="relative flex-[1.4] rounded-[12px] overflow-hidden  lg:min-h-auto min-h-[380px]!">
+      <div class="relative flex-[1.4] rounded-[12px] overflow-hidden  lg:min-h-auto ">
+        
         {% for block in section.blocks %}
           {% if block.settings.image != blank %}
             <img
@@ -83,17 +82,19 @@
             >
           {% endif %}
         {% endfor %}
+     
       </div>
     </div>
   </div>
 </section>
 <style>
   .tab-btn span:first-child {
-    background-color: #ecabcb;
+    background-color: #E174AA;
     opacity: 0;
     transform: translateX(-20px) scale(0.8);
     transition: opacity 0.4s ease, transform 0.4s ease;
   }
+  .tab-btn.btn-2 span{text-transform: math-auto;}
   .tab-btn span:last-child {
     display: inline-block;
     transform: translateX(-8px);
@@ -114,10 +115,7 @@
     color: #14294E !important;
     font-weight: 700;
   }
- .skinneed-card-image {
-  min-height: 380px;   /* choose according to your design */
-  height: 100%;
-}
+
 </style>
 <script>
   document.addEventListener('DOMContentLoaded', function () {
@@ -247,7 +245,7 @@
       "name": "Tab Item",
       "settings": [
         {
-          "type": "text",
+          "type": "html",
           "id": "tab_title",
           "label": "Tab Title",
           "default": "Micro Foaming Technology"

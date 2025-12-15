@@ -25,10 +25,10 @@
 {%- endstyle -%}
 
 <section id="exp-cards-{{ section.id }}" class="lg:block! hidden! w-full {{ section.settings.wrapper_bg }}! mx-auto section section--page-width section-{{ section.id }}-margin section-{{ section.id }}-padding rounded-t-[32px] bg-[#fff] ">
-  <div class="  py-8 mx-auto section section--page-width">
+  <div class="mx-auto section section--page-width lg:w-[90%]!">
        <!-- Header -->
     <span class="inline-block max-w-fit mb-[23px] rounded-[50px] bg-[#F9BDF9] shadow-[0_1px_1px_0_rgba(192,178,178,0.25)] px-4 py-[6px] text-[#2A5072] text-[12px]! font-medium tracking-wide">{{'Less foam. More care'}}</span>
-    <div class="mb-14 flex flex-col items-start gap-4 md:mb-14 md:flex-row md:items-center md:justify-between md:gap-8">
+    <div class="mb-10 flex flex-col items-start gap-4 md:mb-14 md:flex-row md:items-end md:justify-between md:gap-8 lg:mb-10!">
       
     
       {% if section.settings.heading != blank %}
@@ -38,33 +38,32 @@
       {% endif %}
      
       {% if section.settings.subtext != blank %}
-        <p class="max-w-[330px] text-[17px]! font-normal lg:text-[17px]!  not-italic  lg:leading-[1.2]  lg:font-lightleading-normal text-[#2A5072] [word-spacing:1px]">
+        <p class="max-w-[320px] text-[17px]! font-normal lg:text-[17px]!  not-italic  lg:leading-[1.2]  lg:font-lightleading-normal text-[#2A5072] [word-spacing:1px]">
           {{ section.settings.subtext }}
         </p>
       {% endif %}
 
       <div class="md:justify-self-end">
         {% if section.settings.cta_url != blank and section.settings.cta_label != blank %}
-          <a
+         <a
             href="{{ section.settings.cta_url }}"
-            class="inline-flex items-center gap-2 text-[16px]! font-semibold uppercase tracking-wide text-[#2A5072]! underline  "
+            class="inline-flex items-center gap-1 text-[16px]! lg:font-medium font-bold capitalize tracking-wide text-[#2A5072]!"
           >
-            <span class="underline">{{ section.settings.cta_label }}</span>
-            {% comment %} <span aria-hidden="true" class="text-[17px]">→</span> {% endcomment %}
-            <svg xmlns="http://www.w3.org/2000/svg" width="11" height="7" viewBox="0 0 11 7" fill="none">
-              <path d="M0.450195 2.86372C0.201667 2.86372 0.000195324 3.06519 0.000195324 3.31372C0.000195324 3.56225 0.201667 3.76372 0.450195 3.76372V3.31372V2.86372ZM10.2684 3.63192C10.4441 3.45618 10.4441 3.17126 10.2684 2.99552L7.40461 0.13174C7.22888 -0.0439956 6.94395 -0.0439956 6.76821 0.13174C6.59248 0.307476 6.59248 0.592401 6.76821 0.768136L9.3138 3.31372L6.76821 5.85931C6.59248 6.03504 6.59248 6.31997 6.76821 6.4957C6.94395 6.67144 7.22888 6.67144 7.40461 6.4957L10.2684 3.63192ZM0.450195 3.31372V3.76372H9.9502V3.31372V2.86372H0.450195V3.31372Z" fill="#2A5072"/>
-              </svg>
+            <span class="border-b border-[#2A5072]">{{ section.settings.cta_label }}</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 11 11" fill="none">
+            <path d="M0.700195 4.45479C0.313596 4.45479 0.000195324 4.76819 0.000195324 5.15479C0.000195324 5.54138 0.313596 5.85479 0.700195 5.85479V5.15479V4.45479ZM10.6952 5.64976C10.9685 5.37639 10.9685 4.93318 10.6952 4.65981L6.2404 0.205038C5.96703 -0.0683293 5.52382 -0.0683293 5.25045 0.205038C4.97708 0.478405 4.97708 0.92162 5.25045 1.19499L9.21025 5.15479L5.25045 9.11458C4.97708 9.38795 4.97708 9.83117 5.25045 10.1045C5.52382 10.3779 5.96703 10.3779 6.2404 10.1045L10.6952 5.64976ZM0.700195 5.15479V5.85479H10.2002V5.15479V4.45479H0.700195V5.15479Z" fill="#2A5072"/>
+            </svg>
           </a>
         {% endif %}
       </div>
      
     </div>
 
-    <div class="flex gap-5" data-exp-row>
+    <div class="flex gap-[16px]!" data-exp-row>
    {% for block in section.blocks %}
         {% assign b = block.settings %}
         <article
-          class="exp-card group relative flex-[1_1_0%] h-[400px] rounded-xl overflow-hidden bg-gray-200 transition-[flex-basis,transform] duration-300 ease-out"
+          class="exp-card group relative flex flex-col flex-[1_1_0%] h-[427px] rounded-xl overflow-hidden bg-gray-200 transition-[flex-basis,transform] duration-300 ease-out"
           {{ block.shopify_attributes }}
         >
   {% if b.image != blank %}
@@ -80,26 +79,26 @@
       alt="{{ b.image_alt | escape }}"
       width="{{ b.image.width }}"
       height="{{ b.image.height }}"
-      class="relative inset-0 h-full w-full object-cover"
+      class="relative inset-0 w-full flex-1 object-cover"
       loading="lazy">
   {% else %}
     <div class="absolute inset-0 bg-gray-200"></div>
   {% endif %}
 
   {% if b.title != blank or b.text != blank or b.cta_label != blank %}
-    <div class="pointer-events-none absolute bottom-0 p-5 md:p-6 w-full">
+    <div class="pointer-events-none absolute bottom-0 pt-6 pr-6 pb-4 pl-6 w-full">
       {% if b.title != blank %}
         <h3 class="text-[#232323]! text-[16px]! font-bold! leading-normal uppercase">{{ b.title }}</h3>
       {% endif %}
       {% if b.text != blank %}
-        <p class="mt-2 text-[#595959]! text-[12px]! font-normal! leading-[1.3] max-w-[160px] ">{{ b.text }}</p>
+        <p class="mt-2 text-[#414141]! text-[13px]! font-normal! leading-[17px] max-w-full tracking-[0.48px] min-h-[56px] group-hover:max-w-[260px]">{{ b.text }}</p>
       {% endif %}
       {% if b.cta_label != blank %}
-        <div class="pointer-events-auto mt-4">
+        <div class="pointer-events-auto  group-hover:mt-0">
           <a
             href="{{ b.cta_url | default: '#' }}"
-            class="inline-flex justify-center rounded-full bg-[#ADD1F2]! w-full text-[#2A5072]! font-semibold! text-[14px]! py-3 px-20 whitespace-nowrap transition-all duration-300 
-                   group-hover:bg-linear-to-r group-hover:from-[#AEC8F2] group-hover:to-[#F6E7E9]"
+            class="inline-flex justify-center rounded-full bg-[#264764]! w-full text-[#F7F5F2]! font-semibold! text-[14px]! py-3 px-20 whitespace-nowrap transition-all duration-300  font(--font-h3--family)! 
+                   group-hover:bg-linear-to-r group-hover:from-[#AEC8F2] group-hover:to-[#F6E7E9] group-hover:text-black!"
           >
             {{ b.cta_label }}
           </a>
@@ -213,4 +212,5 @@
     }
   ]
 }
+
 {% endschema %}

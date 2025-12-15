@@ -10,11 +10,14 @@
 
     <!-- Top row: heading + browse -->
     <div class="flex items-startm flex-col lg:flex-row justify-between gap-5">
-      <p class="max-w-[620px] text-[26px] lg:text-[28px] leading-none md:text-[40px] font-[Groteska] font-medium text-white">
-        {{ section.settings.heading | default: 'Visible radiance in<br>just 7 days' }}
-      </p>
-
-
+      <div class="flex gap-2.5! flex-col">
+        <p class="max-w-[750px] text-[26px] lg:text-[38px] leading-tight md:text-[40px] font-[Groteska] font-medium text-white">
+          {{ section.settings.heading | default: 'Visible radiance in<br>just 7 days' }}
+        </p>
+        {% if section.settings.subheading %}
+         <p class="text-[16px] text-[#C4E0F8] font-medium italic">{{ section.settings.subheading }}</p>
+        {% endif %}
+      </div>
       {% if section.settings.link_url != blank and section.settings.link_label != blank %}
         <a href="{{ section.settings.link_url }}"
            class="flex items-center text-[16px] font-semibold! tracking-wide text-white! underline! decoration-white! underline-offset-4! hover:opacity-90">
@@ -25,7 +28,6 @@
         </a>
       {% endif %}
     </div>
-
     <!-- Main body -->
     <div class="mt-10 md:mt-8 d-grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
 
@@ -106,7 +108,7 @@
                   </div>
                 </button>
             <div id="content-{{ forloop.index }}" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out"{% if is_open %} style="max-height: 200px;"{% endif %}>
-                  <div class="pb-3 md:pb-5 ml-5 text-[12px] md:text-[14px] text-[#C4E0F8] leading-relaxed max-w-60">
+                  <div class="pb-3 md:pb-5 ml-5 text-[12px] md:text-[14px] text-[#C4E0F8] leading-relaxed [&_ul]:list-disc [&_ul]:pl-[1.5em]">
                     {{ b.desc }}
                   </div>
                 </div>
@@ -157,6 +159,7 @@
     { "type": "image_picker", "id": "image", "label": "Left image Desktop" },
     { "type": "text", "id": "image_alt", "label": "Image alt", "default": "Before / After skin" },
     { "type": "image_picker", "id": "image_mobile", "label": "Left image Mobile" },
+    { "type": "text", "id": "subheading", "label": "Sub Heading (supports <br>)", "default": "Powered by Korean actives that work with your skin — not against it." },
     { "type": "text", "id": "image_alt_mobile", "label": "Image alt", "default": "Before / After skin" },
     { "type": "url", "id": "link_url", "label": "Browse all link URL" },
     { "type": "text", "id": "link_label", "label": "Browse all label", "default": "BROWSE ALL" },

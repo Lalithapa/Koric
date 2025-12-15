@@ -5,108 +5,121 @@
       <!-- Responsive image swap -->
       <picture>
         {% if section.settings.desktop_image %}
-          <source
-            media="(min-width: 768px)"
-            srcset="
+        <source media="(min-width: 768px)" srcset="
               {{ section.settings.desktop_image | image_url: width: 768  }} 768w,
               {{ section.settings.desktop_image | image_url: width: 1024 }} 1024w,
               {{ section.settings.desktop_image | image_url: width: 1440 }} 1440w,
               {{ section.settings.desktop_image | image_url: width: 1920 }} 1920w
-            "
-            sizes="(min-width: 1280px) 1200px, (min-width: 1024px) 960px, (min-width: 768px) 720px, 100vw"
-          >
+            " sizes="(min-width: 1280px) 1200px, (min-width: 1024px) 960px, (min-width: 768px) 720px, 100vw">
         {% endif %}
 
         {% assign fallback = section.settings.mobile_image | default: section.settings.desktop_image %}
-        <img
-          src="{{ fallback | image_url: width: 1200 }}"
-          srcset="
+        <img src="{{ fallback | image_url: width: 1200 }}" srcset="
             {{ fallback | image_url: width: 480 }} 480w,
             {{ fallback | image_url: width: 768 }} 768w,
             {{ fallback | image_url: width: 1024 }} 1024w,
             {{ fallback | image_url: width: 1440 }} 1440w
-          "
-          sizes="100vw"
-          alt="{{ section.settings.alt | escape }}"
-          loading="lazy"
-          width="{{ fallback.width }}"
-          height="{{ fallback.height }}"
-          class="block w-full object-cover"
-        >
+          " sizes="100vw" alt="{{ section.settings.alt | escape }}" loading="lazy" width="{{ fallback.width }}"
+          height="{{ fallback.height }}" class="block w-full object-cover">
       </picture>
 
       {% if section.settings.show_overlay %}
-        <!-- Overlay content -->
-        <div class="absolute inset-0 flex items-center justify-center  2xl:max-w-[95%] max-w-[90%] m-auto">
-          <div class=" lg:gap-[108px]!  rounded-2xl bg-[rgb(159_208_233_/_37%)] backdrop-blur-[21px] text-white! lg:py-[50px] lg:px-[126px] py-[53px] px-5  flex gap-6! justify-around flex-col  lg:flex-row  2xl:w-[80%] xl:w-full">
-            <div class="lg:my-auto lg:mx-0 max-w-[445px] lg:max-w-[670px] px-[18px] py-0">
-              <p class="text-[#F7F5F2]  text-[16px]! not-italic font-medium leading-[22px] uppercase">
-                {{ section.settings.kicker }}
+      <!-- Overlay content -->
+      <div class="absolute inset-0 flex items-center justify-center  2xl:max-w-[95%] max-w-[90%] xl:max-w-[85%] m-auto">
+        <div
+          class=" lg:gap-[108px]!  rounded-2xl bg-[rgb(159_208_233_/_37%)] backdrop-blur-[21px] text-white! lg:py-[53px] lg:px-[100px] py-[18px] px-5  flex gap-2.5! justify-around flex-col  lg:flex-row  2xl:w-[80%] xl:w-full">
+          <div class="lg:my-auto lg:mx-0 max-w-[445px] lg:max-w-[550px] px-[18px] py-0">
+            <div class="flex gap-2.5!">
+              <p class="text-[#F7F5F2]  lg:text-[12px]! text-[10px]! not-italic font-medium leading-[22px] uppercase">
+                <span class="inline-block mr-1">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="7" height="7" viewBox="0 0 7 7" fill="none">
+                    <circle cx="3.5" cy="3.5" r="3.5" fill="white" />
+                  </svg>
+                </span>{{ section.settings.kicker }}
               </p>
-
-              <h2 class="mt-2 mb-8 text-white text-[24px]! lg:text-[38px]! not-italic font-bold leading-[1.3]! uppercase max-w-[400px]">
-                {{ section.settings.title }}
-              </h2>
-
-              {% if section.settings.show_stat %}
-                <div class="flex items-center mt-4 rounded-xl border border-white/30 py-2 px-4 mb-[32] flex-col lg:flex-row">
-                  <div class="text-[#F7F5F2]  text-[20px]! not-italic font-medium leading-normal w-full lg:w-[260px]">
-                    Cleanses
-                    <span class="inline-flex items-center rounded-full border border-white bg-white/10 px-2.5 py-[5px] text-[12px]! text-[#F7F5F2] font-medium leading-none tracking-wide float-right lg:mt-[15px] md:float-none md:mt-0 ">
-                      pH 7–8 </span
-                    ><br>
-                    more effectively
-                  </div>
-                  <div class="mt-1 flex items-center gap-2 w-full">
-                    <span class="text-[#F7F5F2]! text-[46px]! not-italic font-medium leading-normal">
-                      {{ section.settings.stat_value }}
-                    </span>
-                    <span class="text-[#F7F5F2]! text-[26px]! not-italic font-medium leading-normal">x</span>
-                    <span class="inline-flex h-[26px] w-[26px] items-center justify-center rounded-full border border-white/40 text-xs bg-[#F7F5F2]">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="14" viewBox="0 0 12 14" fill="none">
-                        <path d="M4.77344 12.75C4.77344 13.1642 5.10922 13.5 5.52344 13.5C5.93765 13.5 6.27344 13.1642 6.27344 12.75L5.52344 12.75L4.77344 12.75ZM6.05377 0.21967C5.76087 -0.0732231 5.286 -0.0732231 4.99311 0.21967L0.220137 4.99264C-0.0727564 5.28553 -0.0727565 5.76041 0.220137 6.0533C0.51303 6.34619 0.987904 6.34619 1.2808 6.0533L5.52344 1.81066L9.76608 6.0533C10.059 6.34619 10.5338 6.34619 10.8267 6.0533C11.1196 5.76041 11.1196 5.28553 10.8267 4.99264L6.05377 0.21967ZM5.52344 12.75L6.27344 12.75L6.27344 0.75L5.52344 0.75L4.77344 0.75L4.77344 12.75L5.52344 12.75Z" fill="#101010"/>
-                      </svg>
-                    </span>
-                  </div>
-                </div>
-              {% endif %}
-
-              <p class="text-[#F7F5F2]  text-[14px]! not-italic font-medium leading-[22px] mt-8">
-                {{ section.settings.footnote }}
-              </p>
-
-              {% if section.settings.button_label != blank and section.settings.button_link != blank %}
-                <div class="mt-5">
-                  <a
-                    href="{{ section.settings.button_link }}"
-                    class="inline-flex items-center rounded-xl bg-white px-4 py-2 text-sm font-medium text-gray-900 hover:bg-white/90"
-                  >
-                    {{ section.settings.button_label }}
-                  </a>
-                </div>
-              {% endif %}
+              <span
+                class="inline-flex items-center rounded-full border border-white bg-white/10 px-2.5 py-[5px] text-[12px]! text-[#F7F5F2] font-medium leading-none tracking-wide float-right  md:float-none md:mt-0 ">
+                pH 7–8 </span>
             </div>
-            <div class="relative flex items-center justify-center md:justify-end  max-w-[393px] max-h-[392px]">
-              {% if section.settings.right_image %}
-                <img
-                  src="{{ section.settings.right_image | image_url: width: 900 }}"
-                  srcset="
+            <h2
+              class="mt-[17px] mb-8 text-white text-[24px]! lg:text-[34px]! not-italic font-bold leading-[1.3]! uppercase ">
+              {{ section.settings.title }}
+            </h2>
+
+            {% if section.settings.show_stat %}
+            <div class="flex items-center gap-2.5! rounded-xl border border-white/30 lg:py-[35px] py-[14px] px-4 mb-[32] flex-col lg:flex-row lg:justify-center
+">
+              <div class=" flex items-center gap-2.5! ">
+                <span class="text-[#F7F5F2]! text-[36px]! not-italic font-light leading-normal">
+                  {{ section.settings.stat_value }}x*
+                </span>
+                <p class="text-[#F7F5F2]  text-[18px]! not-italic font-light leading-normal  ">
+                  smaller bubbles
+                  <br>
+                  than traditional foam
+                </p>
+              </div>
+
+
+              <div class="flex w-full items-center justify-start gap-[11px]! lg:w-auto justify-center">
+                <!-- ≈ icon -->
+                <span
+                  class="inline-flex h-[30px] w-[30px] items-center justify-center rounded-full font-medium! lg:bg-[#fff] bg-[#87A1B6] text-[23px]! lg:text-[#A4C0DB] text-[#fff]">
+                  ≈
+                </span>
+
+                <p class="text-[#F7F5F2] text-[18px] font-light leading-[1.4]">
+                  even cleansing<br>
+                  across the skin
+                </p>
+
+                <!-- up arrow icon -->
+                <span
+                  class="inline-flex h-[25px] w-[25px] items-center justify-center rounded-full border border-white/40 bg-[#F7F5F2] text-xs">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="14" viewBox="0 0 12 14" fill="none">
+                    <path
+                      d="M4.77344 12.75C4.77344 13.1642 5.10922 13.5 5.52344 13.5C5.93765 13.5 6.27344 13.1642 6.27344 12.75L5.52344 12.75L4.77344 12.75ZM6.05377 0.21967C5.76087 -0.0732231 5.286 -0.0732231 4.99311 0.21967L0.220137 4.99264C-0.0727564 5.28553 -0.0727565 5.76041 0.220137 6.0533C0.51303 6.34619 0.987904 6.34619 1.2808 6.0533L5.52344 1.81066L9.76608 6.0533C10.059 6.34619 10.5338 6.34619 10.8267 6.0533C11.1196 5.76041 11.1196 5.28553 10.8267 4.99264L6.05377 0.21967ZM5.52344 12.75L6.27344 12.75L6.27344 0.75L5.52344 0.75L4.77344 0.75L4.77344 12.75L5.52344 12.75Z"
+                      fill="#A4C0DB" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+
+            {% endif %}
+
+            <p class="text-[#E1F2FFF0]  text-[14px]! not-italic font-medium leading-[22px] mt-2.5">
+              {{ section.settings.footnote }}
+            </p>
+            <div class="text-[#486888]! text-[14px]!  font-normal leading-[22px] lg:mt-8 lg:max-w-[425px]! footnote-para lg:block! hidden!"> {{
+              section.settings.footnote-para }}
+            </div>
+            {% if section.settings.button_label != blank and section.settings.button_link != blank %}
+            <div class="mt-5">
+              <a href="{{ section.settings.button_link }}"
+                class="inline-flex items-center rounded-xl bg-white px-4 py-2 text-sm font-medium text-gray-900 hover:bg-white/90">
+                {{ section.settings.button_label }}
+              </a>
+            </div>
+            {% endif %}
+          </div>
+          <div class="relative flex items-center justify-center md:justify-end  max-w-[393px] max-h-[392px]">
+            {% if section.settings.right_image %}
+            <img src="{{ section.settings.right_image | image_url: width: 900 }}" srcset="
                     {{ section.settings.right_image | image_url: width: 480 }} 480w,
                     {{ section.settings.right_image | image_url: width: 768 }} 768w,
                     {{ section.settings.right_image | image_url: width: 1024 }} 1024w,
                     {{ section.settings.right_image | image_url: width: 1440 }} 1440w
-                  "
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  alt="{{ section.settings.right_image_alt | default: 'Micro-foaming molecule' | escape }}"
-                  loading="lazy"
-                  width="{{ section.settings.right_image.width }}"
-                  height="{{ section.settings.right_image.height }}"
-                  class="w-[68%] md:w-[70%] max-w-[420px] object-contain drop-shadow pointer-events-none select-none"
-                >
-              {% endif %}
-            </div>
+                  " sizes="(min-width: 768px) 50vw, 100vw"
+              alt="{{ section.settings.right_image_alt | default: 'Micro-foaming molecule' | escape }}" loading="lazy"
+              width="{{ section.settings.right_image.width }}" height="{{ section.settings.right_image.height }}"
+              class="w-[68%] md:w-[70%] max-w-[420px] object-contain drop-shadow pointer-events-none select-none">
+            {% endif %}
           </div>
+           <div class="text-[#E1F2FFF0]! text-[12px]!  font-normal! leading-normal mt-[18px] mb-[60px] footnote-para lg:hidden! flex   max-w-[445px]  px-[18px] py-0"> {{
+              section.settings.footnote-para }}
+            </div>
         </div>
+      </div>
       {% endif %}
     </div>
   </div>
@@ -114,81 +127,27 @@
 
 {% schema %}
 {
-  "name": "Micro Foaming Banner",
-  "settings": [
-    {
-      "type": "image_picker",
-      "id": "desktop_image",
-      "label": "Desktop image (≥768px)"
-    },
-    {
-      "type": "image_picker",
-      "id": "mobile_image",
-      "label": "Mobile image (<768px)"
-    },
-    {
-      "type": "text",
-      "id": "alt",
-      "label": "Image alt text",
-      "default": "Micro foaming technology banner"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_overlay",
-      "label": "Show overlay card",
-      "default": true
-    },
-    {
-      "type": "text",
-      "id": "kicker",
-      "label": "Kicker (small line)",
-      "default": "REMOVES UP TO 99.2%"
-    },
-    {
-      "type": "text",
-      "id": "title",
-      "label": "Title",
-      "default": "MICRO FOAMING TECHNOLOGY"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_stat",
-      "label": "Show stat box",
-      "default": true
-    },
-    {
-      "type": "text",
-      "id": "stat_value",
-      "label": "Stat value",
-      "default": "3.5"
-    },
-    {
-      "type": "textarea",
-      "id": "footnote",
-      "label": "Footnote",
-      "default": "*Based on internal tests comparing micro-foaming vs. traditional cleansing bars."
-    },
-    {
-      "type": "text",
-      "id": "button_label",
-      "label": "Button label",
-      "default": "browse all"
-    },
-    {
-      "type": "url",
-      "id": "button_link",
-      "label": "Button link"
-    },
-    {
-      "type": "image_picker",
-      "id": "right_image",
-      "label": "Desktop image right image(≥768px)"
-    }
-  ],
-  "presets": [
-    {
-      "name": "Micro Foaming Banner (Desktop + Mobile)"
-    }
-  ]
-}
-{% endschema %}
+"name": "Micro Foaming Banner",
+"settings": [
+{
+"type": "image_picker",
+"id": "desktop_image",
+"label": "Desktop image (≥768px)"
+},
+{
+"type": "image_picker",
+"id": "mobile_image",
+"label": "Mobile image (<768px)" }, { "type" : "text" , "id" : "alt" , "label" : "Image alt text" , "default"
+  : "Micro foaming technology banner" }, { "type" : "checkbox" , "id" : "show_overlay" , "label" : "Show overlay card"
+  , "default" : true }, { "type" : "text" , "id" : "kicker" , "label" : "Kicker (small line)" , "default"
+  : "REMOVES UP TO 99.2%" }, { "type" : "text" , "id" : "title" , "label" : "Title" , "default"
+  : "MICRO FOAMING TECHNOLOGY" }, { "type" : "checkbox" , "id" : "show_stat" , "label" : "Show stat box" , "default" :
+  true }, { "type" : "text" , "id" : "stat_value" , "label" : "Stat value" , "default" : "3.5" }, { "type" : "textarea"
+  , "id" : "footnote" , "label" : "Footnote" , "default"
+  : "*Based on internal tests comparing micro-foaming vs. traditional cleansing bars." }, { "type" : "richtext" , "id"
+  : "footnote-para" , "label" : "Footnote" , "default"
+  : "<p>* Based on research comparing micro-foam and high-alkaline bars for spreadability, bubble size, and barrier impact.</p>"
+  }, { "type" : "text" , "id" : "button_label" , "label" : "Button label" , "default" : "browse all" }, { "type" : "url"
+  , "id" : "button_link" , "label" : "Button link" }, { "type" : "image_picker" , "id" : "right_image" , "label"
+  : "Desktop image right image(≥768px)" } ], "presets" : [ { "name" : "Micro Foaming Banner (Desktop + Mobile)" } ] }
+   {%endschema %}

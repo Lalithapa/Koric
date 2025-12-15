@@ -1,4 +1,4 @@
-
+<!--header.liquid/section-->
 
 {% liquid
   assign order = 'logo,menu,localization,search,mobile_search,actions'
@@ -187,7 +187,7 @@
 
 <header-component
   id="header-component"
-  class="{{ class }}"
+  class="{{ class }} {%if template.name == 'product'%}custom__style{%endif%}"
   {% if transparent %}
     transparent="{{ transparent }}"
   {% endif %}
@@ -250,7 +250,7 @@
     {% assign content = content | strip %}
     {% if content != blank %}
       <div
-        class="{{ class | strip }}"
+        class="{{ class | strip }} m-auto"
         ref="headerRowTop"
         {%- if style != blank -%}
           style="{{ style | strip }}"

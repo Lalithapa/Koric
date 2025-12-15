@@ -1,5 +1,5 @@
 {%- doc -%}
-  Renders an "Add to Bag" button with dynamic text and state. It shows different text based on whether the product can be added to the cart and provides visual feedback when an item is added.
+  Renders an "Add to cart" button with dynamic text and state. It shows different text based on whether the product can be added to the cart and provides visual feedback when an item is added.
 
   @param {boolean} can_add_to_cart - Whether the product can be added to the cart.
   @param {string} add_to_cart_text - The text to display on the button.
@@ -36,13 +36,22 @@
     <span
       class="add-to-cart-text"
     >
-    {% if can_add_to_cart %}
+      {% if can_add_to_cart %}
         <span class="svg-wrapper add-to-cart-icon">
           {{- 'icon-add-to-cart.svg' | inline_asset_content -}}
         </span>
       {% endif %}
-      <span class="add-to-cart-text__content{% if icon_only_on_mobile %} is-visually-hidden-mobile{% endif %}">
-        {{- add_to_cart_text | default: default_add_to_cart_text -}}
+     <span class="add-to-cart-text__content{% unless template == 'index' %}{% if icon_only_on_mobile %} is-visually-hidden-mobile{% endif %}{% endunless %}">
+
+       {% if template.name == 'index' %}<span class="inline-block translate-y-[1px]  transition-all duration-300 lg:opacity-0 opacity-100 lg:w-0 transform -translate-x-2 group-hover:opacity-100 group-hover:w-4 group-hover:translate-x-0">
+        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="12" viewBox="0 0 17 12" fill="none" class="hidden lg:block!">
+        <path d="M0.75 4.77344C0.335786 4.77344 0 5.10922 0 5.52344C0 5.93765 0.335786 6.27344 0.75 6.27344V5.52344V4.77344ZM16.2803 6.05377C16.5732 5.76087 16.5732 5.286 16.2803 4.99311L11.5074 0.220137C11.2145 -0.0727568 10.7396 -0.0727568 10.4467 0.220137C10.1538 0.51303 10.1538 0.987904 10.4467 1.2808L14.6893 5.52344L10.4467 9.76608C10.1538 10.059 10.1538 10.5338 10.4467 10.8267C10.7396 11.1196 11.2145 11.1196 11.5074 10.8267L16.2803 6.05377ZM0.75 5.52344V6.27344H15.75V5.52344V4.77344H0.75V5.52344Z" fill="#2a5072"/>
+        </svg>
+       <svg xmlns="http://www.w3.org/2000/svg" width="17" height="12" viewBox="0 0 17 12" fill="none" class="lg:hidden!">
+        <path d="M0.75 4.77295C0.335786 4.77295 0 5.10874 0 5.52295C0 5.93716 0.335786 6.27295 0.75 6.27295V5.52295V4.77295ZM16.2803 6.05328C16.5732 5.76039 16.5732 5.28551 16.2803 4.99262L11.5074 0.219648C11.2145 -0.073245 10.7396 -0.073245 10.4467 0.219648C10.1538 0.512542 10.1538 0.987415 10.4467 1.28031L14.6893 5.52295L10.4467 9.76559C10.1538 10.0585 10.1538 10.5334 10.4467 10.8263C10.7396 11.1191 11.2145 11.1191 11.5074 10.8263L16.2803 6.05328ZM0.75 5.52295V6.27295H15.75V5.52295V4.77295H0.75V5.52295Z" fill="#FBFBFB"/>
+      </svg>
+      </span>{% endif %} <span class="group-hover:px-1">{{- add_to_cart_text | default: default_add_to_cart_text -}}</span> 
+        
       </span>
     </span>
     <span
@@ -52,7 +61,7 @@
       <span class="svg-wrapper add-to-cart-icon--added">
         {{- 'icon-checkmark.svg' | inline_asset_content -}}
       </span>
-      <span class="{% if icon_only_on_mobile %}is-visually-hidden-mobile{% endif %}">
+      <span class="{% unless template == 'index' %}{% if icon_only_on_mobile %}is-visually-hidden-mobile {% endif %}{% endunless %}">
         {{- 'actions.added' | t -}}
       </span>
     </span>

@@ -41,8 +41,27 @@
   endif
 -%}
 
-<div ref="priceContainer" class="text-[24px]! flex items-center gap-2 lg:gap-4">
-  {% if show_sale_price_first == false and show_compare_price %}
+<div ref="priceContainer" class="text-[24px]! flex flex-col items-start gap-2!">
+  {% if show_compare_price %}
+    <div class="text-[#114E85] text-[14px] font-medium gap-0.5! leading-none rounded-[50px]
+      bg-[linear-gradient(90deg,#E5F3FF_0%,#F4F4F4_50%,#E5F3FF_100%)]
+      shadow-[0_1px_0_0_rgba(0,0,0,0.25)]
+      flex justify-center items-center
+      px-2.5 py-[7px]">
+      <span class="text-[12px]">Save </span> {{
+        product.compare_at_price
+        | minus: product.price
+        | times: 100.0
+        | divided_by: product.price
+        | money_without_currency
+        | times: 100
+        | remove: '.0'
+      -}}
+      %
+    </div>
+  {% endif %}
+  <div>
+    {% if show_sale_price_first == false and show_compare_price %}
     <span role="group">
       <span class="visually-hidden">{{ 'content.price_regular' | t }}&nbsp;</span>
       <span class="compare-at-price text-[#717171] font-light!">{{- compare_at_price -}}</span>
@@ -64,18 +83,6 @@
       <span class="compare-at-price text-black font-light!">{{- compare_at_price -}}</span>
     </span>
   {% endif %}
-  <span class="text-[#B965CC] font-bold ml-1 text-[17px]">
-     {{
-      product.compare_at_price
-      | minus: product.price
-      | times: 100.0
-      | divided_by: product.price
-      | money_without_currency
-      | times: 100
-      | remove: '.0'
-    -}}
-    % Off
-  </span>
   {%- if selected_variant.unit_price and show_unit_price %}
     {%- liquid
       if product.handle == closest.product.handle and settings.currency_code_enabled_product_pages
@@ -88,4 +95,5 @@
     -%}
     {% render 'unit-price', price: unit_price, measurement: selected_variant.unit_price_measurement %}
   {%- endif -%}
+  </div>
 </div>

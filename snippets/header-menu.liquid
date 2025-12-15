@@ -27,7 +27,7 @@
   {% for link in block_settings.menu.links %}
     <li
       role="presentation"
-      class="menu-list__list-item"
+      class="menu-list__list-item menu-list__list-item-{{forloop.index}} "
       on:focus="/activate"
       on:blur="/deactivate"
       on:pointerenter="/activate"
@@ -44,7 +44,7 @@
         {%- endif -%}
         ref="menuitem"
       >
-        <span class="menu-list__link-title">{{- link.title -}}</span>
+        <span class="menu-list__link-title   text-[16px]! not-italic font-normal leading-normal  {%if template.name == 'product'%}text_style_custom{%endif%}">{{- link.title -}}</span>
       </a>
       {%- if link.links != blank -%}
         <div class="menu-list__submenu{{ color_scheme_classes }}" ref="submenu[]">
@@ -68,7 +68,7 @@
     </li>
   {% endfor %}
   <li
-    class="menu-list__list-item"
+    class="menu-list__list-item "
     role="presentation"
     slot="more"
     on:focus="/activate"

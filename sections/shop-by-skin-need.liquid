@@ -26,8 +26,8 @@
   class="w-full section-{{ section.id }}-margin section-{{ section.id }}-padding"
   style="background-color: {{ section.settings.bg | default: '#BFD7EA' }}"
 >
-  <div class=" mx-auto section section--page-width ">
-    <div class="flex flex-col md:flex-row  md:justify-between gap-4! md:gap-8! lg:mb-[75px] mb-9! lg:items-center items-start px-4 lg:px-0">
+  <div class=" mx-auto section section--page-width lg:w-[90%]!">
+    <div class="flex flex-col md:flex-row  md:justify-between gap-[20px]! md:gap-8! lg:mb-10! mb-10! lg:items-end items-start px-4 lg:px-0">
       {% if section.settings.heading != blank %}
         <h2 class="text-[26px]! lg:text-[38px]! lg:font-medium! font-bold! leading-normal text-[#2A5072]! lg:max-w-[475px]">
           {{ section.settings.heading }}
@@ -44,11 +44,11 @@
         {% if section.settings.cta_url != blank and section.settings.cta_label != blank %}
           <a
             href="{{ section.settings.cta_url }}"
-            class="inline-flex items-center gap-2 text-[16px]! lg:font-medium font-bold uppercase tracking-wide text-[#2A5072]! underline  "
+            class="inline-flex items-center gap-1 text-[16px]! lg:font-medium font-bold capitalize tracking-wide text-[#2A5072]! "
           >
-            <span class="underline">{{ section.settings.cta_label }}</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="11" height="7" viewBox="0 0 11 7" fill="none">
-            <path d="M0.450195 2.86396C0.201667 2.86396 0.000195324 3.06544 0.000195324 3.31396C0.000195324 3.56249 0.201667 3.76396 0.450195 3.76396V3.31396V2.86396ZM10.2684 3.63216C10.4441 3.45643 10.4441 3.1715 10.2684 2.99577L7.40461 0.131984C7.22888 -0.0437515 6.94395 -0.0437515 6.76821 0.131984C6.59248 0.30772 6.59248 0.592645 6.76821 0.76838L9.3138 3.31396L6.76821 5.85955C6.59248 6.03528 6.59248 6.32021 6.76821 6.49595C6.94395 6.67168 7.22888 6.67168 7.40461 6.49595L10.2684 3.63216ZM0.450195 3.31396V3.76396H9.9502V3.31396V2.86396H0.450195V3.31396Z" fill="#2A5072"/>
+            <span class="border-b border-[#2A5072]">{{ section.settings.cta_label }}</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 11 11" fill="none">
+            <path d="M0.700195 4.45479C0.313596 4.45479 0.000195324 4.76819 0.000195324 5.15479C0.000195324 5.54138 0.313596 5.85479 0.700195 5.85479V5.15479V4.45479ZM10.6952 5.64976C10.9685 5.37639 10.9685 4.93318 10.6952 4.65981L6.2404 0.205038C5.96703 -0.0683293 5.52382 -0.0683293 5.25045 0.205038C4.97708 0.478405 4.97708 0.92162 5.25045 1.19499L9.21025 5.15479L5.25045 9.11458C4.97708 9.38795 4.97708 9.83117 5.25045 10.1045C5.52382 10.3779 5.96703 10.3779 6.2404 10.1045L10.6952 5.64976ZM0.700195 5.15479V5.85479H10.2002V5.15479V4.45479H0.700195V5.15479Z" fill="#2A5072"/>
             </svg>
           </a>
         {% endif %}
@@ -56,11 +56,11 @@
     </div>
 
    <!-- Desktop grid (>=1024px) -->
-<div class="hidden lg:grid! grid-cols-4 gap-4 lg:gap-4 mt-6 lg:mt-8">
+<div class="hidden lg:grid! grid-cols-4 gap-4 lg:gap-4 ">
   {% for block in section.blocks %}
     {% assign b = block.settings %}
-    <a href="{{ b.link | default: '#' }}" class="group overflow-hidden rounded-[18px] bg-white/10 backdrop-blur-[0.5px] ring-1 ring-black/5">
-      <div class="relative aspect-[3/4] bg-[#f9f9f9]"> 
+    <a href="{{ b.link | default: '#' }}" class="group overflow-hidden rounded-[8px] bg-white/10 backdrop-blur-[0.5px] ring-1 ring-black/5">
+      <div class="relative aspect-[3/4.4] bg-[#f9f9f9]"> 
         {% if b.image %}
           <img
             src="{{ b.image | image_url: width: 1200 }}"
@@ -72,46 +72,43 @@
         {% endif %}
 
         {% if b.title != blank %}
-          <p class="absolute left-1/2 top-[8%] -translate-x-1/2 z-10 text-center text-[24px]! font-medium leading-none text-white tracking-[.18em] whitespace-nowrap capitalize">
+          <h3 class="absolute left-1/2 top-[8%] -translate-x-1/2 z-10 text-center text-[24px]! font-bold! leading-none text-white! tracking-[1px] lg:w-[220px]! capitalize">
             {{ b.title  }}
-          </p>
+          </h3>
         {% endif %}
 
-        <div class="absolute xl:bottom-[9%] 2xl:bottom-[16%] left-1/2 w-[80%] -translate-x-1/2">
+        <div class="absolute bottom-[6%]! left-1/2 w-[50%] -translate-x-1/2">
           {% if b.title-bottom != blank %}
             <h3 class="mb-2 text-[20px] font-semibold leading-[19px] tracking-[-0.421px] text-[#232323]">
               {{ b.title-bottom }}
             </h3>
           {% endif %}
           {% if b.text != blank %}
-            <p class=" text-white  text-[13px]! text-center font-medium leading-[22px] xl:mb-2.5! 2xl:mb-2.5!">
+            <p class=" text-white  text-[16px]! text-left font-medium leading-[22px] xl:mb-2.5! 2xl:mb-2.5!  mx-auto">
               {{ b.text }}
             </p>
           {% endif %}
+          <button class="flex w-full justify-center items-center mx-auto whitespace-nowrap rounded-full
+         bg-[#ADD1F2] hover:bg-[#2A5072] px-[37px] py-[13px] text-[14px]! font-bold! text-[#2A5072] hover:text-white font-[var(--font-h3--family)]!  " >
+            {{ b.cta_text  }}
+          </button>
+      
         </div>
-
-        <div class="absolute bottom-4 left-1/2 -translate-x-1/2">
-         
-          <span class="inline-flex items-center whitespace-nowrap rounded-full bg-[#ADD1F2] px-[45px] py-[13px] text-[14px] font-medium text-[#23384a]">
-            {{ b.cta_text | default: 'View Product' }}
-          </span>
-        </div>
-
-        <div class="absolute inset-0 bg-gradient-to-t from-black/5 via-black/0 to-black/0"></div>
+       <div class="absolute inset-0 bg-gradient-to-t from-black/5 via-black/0 to-black/0"></div>
       </div>
     </a>
   {% endfor %}
 </div>    
 </div>
   <!-- Swiper for <1024px -->
-    <div class="mt-4 lg:hidden">
+    <div class=" lg:hidden">
       <div class="swiper skinneed-swiper">
         <div class="swiper-wrapper">
           {% for block in section.blocks %}
             {% assign b = block.settings %}
             <div class="swiper-slide">
               <a href="{{ b.link | default: '#' }}" class="block overflow-hidden rounded-[18px]">
-                <div class="relative aspect-[3/4]">
+                <div class="relative aspect-[3/4.4]">
                   {% if b.image %}
                     <img
                       src="{{ b.image | image_url: width: 1000 }}"
@@ -123,28 +120,23 @@
                   {% endif %}
 
                   {% if b.title != blank %}
-                    <p class="absolute left-[15%] top-[10%] z-10 text-[22px]! font-medium tracking-[.18em] text-white">
+                    <div class="absolute text-center left-1/2 top-[10%] -translate-x-1/2 z-10 text-[18px]! font-medium tracking-[.18em] text-white w-[220px]! capitalize">
                       {{ b.title | upcase }}
-                    </p>
+                    </div>
                   {% endif %}
 
-                  <div class="absolute bottom-[17%] md:bottom-[9%] left-1/2 w-[80%] -translate-x-1/2 ">
-                    {% if b.title-bottom != blank %}
-                      <h3 class="mb-2 text-[20px] font-[900] leading-[19px] tracking-[-0.421px] text-black">
-                        {{ b.title-bottom }}
-                      </h3>
-                    {% endif %}
+                  <div class="absolute bottom-[7%] md:bottom-[9%] left-1/2 w-[50%] -translate-x-1/2 ">
+                  
                     {% if b.text != blank %}
-                      <p class=" text-white  text-[13px]! text-center font-medium leading-[22px]">
+                      <p class=" text-white  text-[14px]! text-left font-medium leading-[16px] xl:mb-2.5! 2xl:mb-2.5!  mx-auto">
                         {{ b.text }}
                       </p>
                     {% endif %}
-                  </div>
-
-                  <div class="absolute bottom-3 left-1/2 -translate-x-1/2  m-auto">
-                    <span class="inline-flex items-center whitespace-nowrap rounded-full bg-[#ADD1F2] px-10 py-[15px] text-[14px] font-bold uppercase leading-normal text-[#2A5072]">
-                      {{ b.cta_text | default: 'View Product' }}
-                    </span>
+                    
+                    <button class=" block w-full  text-center mx-auto items-center whitespace-nowrap rounded-full bg-[#ADD1F2] px-[37px] py-[13px] text-[14px]!
+                  font-bold! text-[#2A5072]! font-[var(--font-h3--family)]! mt-2" >
+                    {{ b.cta_text  }}
+                  </button>
                   </div>
 
                   <div class="absolute inset-0 bg-gradient-to-t from-black/10 via-black/0 to-black/0"></div>
@@ -210,11 +202,11 @@
     { "type": "text", "id": "cta_label_mobile", "label": "Header link label (mobile)", "default": "BROWSE ALL" },
     { "type": "color", "id": "bg", "label": "Background color", "default": "#BFD7EA" },
     { "type": "range", "id": "margin_top_desktop", "min": 0, "max": 200, "step": 2, "unit": "px", "label": "Margin Top (Desktop)", "default": 36 },
-    { "type": "range", "id": "margin_bottom_desktop", "min": 30, "max": 200, "step": 2, "unit": "px", "label": "Margin Bottom (Desktop)", "default": 36 },
+    { "type": "range", "id": "margin_bottom_desktop", "min": 0, "max": 200, "step": 2, "unit": "px", "label": "Margin Bottom (Desktop)", "default": 36 },
     { "type": "range", "id": "padding_top_desktop", "min": 0, "max": 200, "step": 2, "unit": "px", "label": "Padding Top (Desktop)", "default": 36 },
     { "type": "range", "id": "padding_bottom_desktop", "min": 0, "max": 200, "step": 2, "unit": "px", "label": "Padding Bottom (Desktop)", "default": 36 },
     { "type": "range", "id": "margin_top_mobile", "min": 0, "max": 100, "step": 2, "unit": "px", "label": "Margin Top (Mobile)", "default": 20 },
-    { "type": "range", "id": "margin_bottom_mobile", "min": 20, "max": 100, "step": 2, "unit": "px", "label": "Margin Bottom (Mobile)", "default": 20 },
+    { "type": "range", "id": "margin_bottom_mobile", "min": 0, "max": 100, "step": 2, "unit": "px", "label": "Margin Bottom (Mobile)", "default": 20 },
     { "type": "range", "id": "padding_top_mobile", "min": 0, "max": 100, "step": 2, "unit": "px", "label": "Padding Top (Mobile)", "default": 20 },
     { "type": "range", "id": "padding_bottom_mobile", "min": 0, "max": 100, "step": 2, "unit": "px", "label": "Padding Bottom (Mobile)", "default": 20 }
   ],
@@ -226,7 +218,6 @@
         { "type": "image_picker", "id": "image", "label": "Image" },
         { "type": "text", "id": "title", "label": "Overlay title", "default": "SUN TAN" },
         { "type": "text", "id": "cta_text", "label": "CTA text", "default": "View Product" },
-        { "type": "text", "id": "title-bottom", "label": "Title bottom", "default": "ALPHA ARBUTIN" },
         { "type": "textarea", "id": "text", "label": "Description Bottom", "default": "Visibly fades tan and uneven tone while revealing a brighter, more even complexion" },
         { "type": "url", "id": "link", "label": "Card link URL" }
       ]

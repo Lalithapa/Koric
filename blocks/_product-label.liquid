@@ -1,10 +1,10 @@
 {% if product.metafields.custom.product_benefits_label != blank %}
 <div class="w-full bg-[#F9F7F4] max-w-[1180px]">
     <!-- Grid -->
-    <div class="d-grid place-content-start overflow-auto snap-x grid-flow-col auto-cols-max gap-2! [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+    <div class="flex flex-wrap overflow-auto snap-x gap-1! auto-cols-max [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
       <!-- All Cards -->
       {% for text in product.metafields.custom.product_benefits_label.value %}
-            <div class="snap-start w-max h-full whitespace-nowrap rounded-xs border border-[#ABABAB] object-contain px-2.5 py-[5px] text-black font-[Groteska] text-[12px]" >
+            <div class="snap-start w-max h-full whitespace-nowrap rounded-[50px] border border-[#DEDEDE] object-contain px-2.5 py-[5px] text-[#4C4C4C] font-[Groteska] text-[12px]" >
                 {{ text }}
             </div>
       {% endfor %}

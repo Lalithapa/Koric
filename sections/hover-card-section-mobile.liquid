@@ -90,7 +90,7 @@
         {% if section.settings.cta_url != blank and section.settings.cta_label != blank %}
           <a
             href="{{ section.settings.cta_url }}"
-            class="inline-flex items-center gap-2 text-[16px]! lg:font-medium font-bold uppercase tracking-wide text-[#2A5072]! underline  "
+            class="inline-flex items-center gap-2 text-[16px]! lg:font-medium font-bold capitalize tracking-wide text-[#2A5072]! underline  "
           >
             <span class="underline">{{ section.settings.cta_label }}</span>
             {% comment %} <span aria-hidden="true" class="text-[16px]!">→</span> {% endcomment %}

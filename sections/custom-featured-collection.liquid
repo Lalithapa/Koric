@@ -23,12 +23,12 @@
 {% assign coll = section.settings.collection %}
 {% assign show = section.settings.products_to_show | default: 4 %}
 <section
-  class="py-12 md:py-16  text-white section-{{ section.id }}-margin section-{{ section.id }}-padding"
+  class=" text-white section-{{ section.id }}-margin section-{{ section.id }}-padding"
   style="background-color:{{ section.settings.bg_color | default: 'bg-[#294e6b]' }}"
 >
-  <div class="mx-auto section section--page-width  ">
+  <div class="mx-auto section section--page-width lg:w-[95%]! ">
     <!-- Header -->
-    <div class="flex flex-col md:flex-row  md:justify-between gap-4! md:gap-8! mb-10 lg:mb-16! lg:items-center items-start px-4 lg:px-0">
+    <div class="flex flex-col md:flex-row  md:justify-between gap-2! md:gap-8! mb-10 lg:mb-10! lg:items-end items-start px-4 lg:px-0">
       {% if section.settings.heading != blank %}
         <h2 class="text-[#2A5072]! lg:text-[38px]! text-[26px]! not-italic lg:font-medium!  font-bold! lg:leading-[1.2]! leading-[1.2]! lg:max-w-[475px]">
           {{ section.settings.heading }}
@@ -40,15 +40,14 @@
         </p>
       {% endif %}
       {% if section.settings.cta_label and section.settings.cta_link %}
-        <div class="md:text-right md:pt-2 lg:w-auto w-full">
+        <div class="md:text-right md:pt-2 lg:w-auto w-full mt-6! lg:mt-0">
           <a
-            href="{{ section.settings.cta_link }}"
-            class="inline-flex items-center gap-2 lg:text-[16px]! text-[14px]! lg:font-medium font-bold uppercase whitespace-nowrap text-[#2A5072]! mt-5 lg:mt-0"
+            href="{{ section.settings.cta_url }}"
+            class="inline-flex items-center gap-1 text-[16px]! lg:font-medium font-bold capitalize tracking-wide text-[#2A5072]! "
           >
-            <span class="border-b border-[#2A5072] leading-none">{{ section.settings.cta_label }}</span>
-            {% comment %} <span aria-hidden="true" class="text-[17px]">→</span> {% endcomment %}
-            <svg xmlns="http://www.w3.org/2000/svg" width="11" height="7" viewBox="0 0 11 7" fill="none">
-              <path d="M0.450195 2.86384C0.201667 2.86384 0.000195324 3.06531 0.000195324 3.31384C0.000195324 3.56237 0.201667 3.76384 0.450195 3.76384V3.31384V2.86384ZM10.2684 3.63204C10.4441 3.4563 10.4441 3.17138 10.2684 2.99564L7.40461 0.131862C7.22888 -0.0438735 6.94395 -0.0438735 6.76821 0.131862C6.59248 0.307598 6.59248 0.592523 6.76821 0.768258L9.3138 3.31384L6.76821 5.85943C6.59248 6.03516 6.59248 6.32009 6.76821 6.49582C6.94395 6.67156 7.22888 6.67156 7.40461 6.49582L10.2684 3.63204ZM0.450195 3.31384V3.76384H9.9502V3.31384V2.86384H0.450195V3.31384Z" fill="#2A5072"/>
+            <span class="border-b border-[#2A5072]">{{ section.settings.cta_label }}</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 11 11" fill="none">
+            <path d="M0.700195 4.45479C0.313596 4.45479 0.000195324 4.76819 0.000195324 5.15479C0.000195324 5.54138 0.313596 5.85479 0.700195 5.85479V5.15479V4.45479ZM10.6952 5.64976C10.9685 5.37639 10.9685 4.93318 10.6952 4.65981L6.2404 0.205038C5.96703 -0.0683293 5.52382 -0.0683293 5.25045 0.205038C4.97708 0.478405 4.97708 0.92162 5.25045 1.19499L9.21025 5.15479L5.25045 9.11458C4.97708 9.38795 4.97708 9.83117 5.25045 10.1045C5.52382 10.3779 5.96703 10.3779 6.2404 10.1045L10.6952 5.64976ZM0.700195 5.15479V5.85479H10.2002V5.15479V4.45479H0.700195V5.15479Z" fill="#2A5072"/>
             </svg>
           </a>
         </div>
@@ -62,56 +61,40 @@
             {% assign v = product.selected_or_first_available_variant %}
             <li
               class="
-                     card-outer rounded-2xl bg-[#fff] pt-3 pr-4 pb-[33px] pl-4 relative group
+                     card-outer rounded-2xl bg-[#fff] pt-3 pr-3 pb-[33px] pl-3 relative group
                 transform transition-all duration-500 ease-in-out shadow-[0_2px_10px_0_rgba(178,189,193,0.25)]
                 hover:scale-y-110 hover:shadow-lg max-h-[550px]
               "
             >
               <div class="h-full flex flex-col gap-5! relative">
-                {% comment %} {% if product.tags contains 'bestseller' %}
-                  <span
-                    class="inline-block bg-[#EDE1DD] text-[#1E1E1E] text-[11px] font-semibold px-2.5 py-[5px] rounded-full leading-normal max-w-[75px] mb-5 white-space: nowrap"
-                  >
-                    Bestseller
-                  </span>
-                {% endif %} {% endcomment %}
-   
-              {% if product.tags contains 'bestseller' %}
-              <span class="inline-block bg-[#F5FFD5] text-[#1E1E1E] text-[11px] font-semibold px-2.5 py-[5px] rounded-full leading-normal max-w-[75px] mb-5 whitespace-nowrap">
-                Bestseller
-              </span>
-
-            {% elsif product.tags contains 'Exclusive' %}
-              <span class="inline-block bg-[#E8D7EC] text-[#1E1E1E] text-[11px] font-semibold px-2.5 py-[5px] rounded-full leading-normal max-w-[75px] mb-5 whitespace-nowrap">
-                Exclusive
-              </span>
-
-            {% elsif product.tags contains 'Popular Choice' %}
-              <span class="inline-block bg-[#EADCD9] text-[#1E1E1E] text-[11px] font-semibold px-2.5 py-[5px] rounded-full leading-normal max-w-[100px] mb-5 whitespace-nowrap">
-                Popular Choice
-              </span>
-            {% endif %}
+              {% render 'product-badges', product: product %}
 
                 <a href="{{ product.url }}" class="block group text-center">
                   <p
-                    class="inline-block border border-[#2A5072] text-[#2A5072] text-[13px] font-normal px-3.5 py-1 mx-1 mb-[18px] rounded-full leading-none"
+                    class="inline-block border border-[#2A5072] text-[#2A5072] text-[13px] font-normal px-3 py-1 mx-1 mb-[12px] rounded-full leading-none text-center!"
                   >
-                    Retinol + Vitamin E
+                    {{ product.metafields.custom.product_ingredients }}
                   </p>
 
-                  <h3 class="text-[#2A5072]! text-[20px]! not-italic  max-w-[450px]   font-bold! leading-normal mb-0">
-                    {{ product.title | escape | truncatewords: 4 }}
-                  </h3>
-                  <div class="opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity duration-500 mb-[34px] mt-1">
+                  <h3
+                class="text-[#2A5072]! text-[20px]! not-italic  max-w-[80%] m-auto   font-bold! leading-normal mb-0 xl:min-h-[50px] 2xl:min-h-[30px]">
+                {{ product.title
+                | escape
+                | remove: 'Bar'
+                | truncatewords: 5, ''
+                }}
+
+              </h3>
+                  <div class="opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity duration-500  mt-1 font-medium">
                     {% if v.compare_at_price > v.price %}
-                      <span class="text-[#2A5072] text-center  text-[14px]! font-bold! leading-normal">
+                      <span class="text-[#2A5072] text-center  text-[14px]! font-medium! leading-normal">
                         Only for {{ v.price | money_without_trailing_zeros }}
 
                       </span>
                     {% endif %}
                   </div>
 
-                  <div class="relative group flex items-center justify-center overflow-hidden  mb-4 w-full h-[200px] ">
+                  <div class="relative group flex items-center justify-center overflow-hidden   w-full h-[240px] ">
                     {% assign main_img = product.metafields.custom.product_card_image_at_home %}
                     {% assign hover_img = product.metafields.custom.product_card_image_at_home_second %}
 
@@ -122,7 +105,7 @@
                         | image_url: width: 740
                         | image_tag:
                           loading: 'lazy',
-                          class: 'absolute inset-0 m-auto h-full w-auto object-contain transition-opacity duration-300 group-hover:opacity-0 block h-full object-contain w-[200px]! '
+                          class: 'absolute inset-0 m-auto h-full w-auto object-contain transition-opacity duration-300 group-hover:opacity-0 block h-full object-contain  '
                       }}
                     {% endif %}
 
@@ -133,7 +116,7 @@
                         | image_url: width: 740
                         | image_tag:
                           loading: 'lazy',
-                          class: 'absolute inset-0 m-auto h-full w-auto object-contain opacity-0 transition-opacity duration-300 group-hover:opacity-100 block h-full object-contain w-[200px]! '
+                          class: 'absolute inset-0 m-auto h-full w-auto object-contain opacity-0 transition-opacity duration-300 group-hover:opacity-100 block h-full object-contain '
                       }}
                     {% endif %}
                   </div>
@@ -174,7 +157,7 @@
                   {%- endform -%}
                 </product-form-component>
 
-                <p class="text-[#2A5072]! text-[12px]! not-italic font-medium leading-normal text-center">
+                <p class="text-[#2A5072]! text-[12px]! not-italic font-medium leading-normal text-center -mt-[4px]!">
                   {{ product.metafields.custom.product_features }}
                 </p>
               </div>
@@ -195,35 +178,21 @@
           {% assign v = product.selected_or_first_available_variant %}
           <div class="swiper-slide relative scale-[0.99] opacity-[0.65] transition-all duration-[350ms] ease-in-out">
             <article class="rounded-2xl   bg-white pt-2 pr-2 pb-6 pl-2  shadow-[0_2px_10px_0_rgba(178,189,193,0.25)]">
-              {% if product.tags contains 'bestseller' %}
-              <span class="inline-block bg-[#F5FFD5] text-[#1E1E1E] text-[11px] font-semibold px-2.5 py-[5px] rounded-full leading-normal max-w-[75px] mb-5 whitespace-nowrap">
-                Bestseller
-              </span>
-
-            {% elsif product.tags contains 'Exclusive' %}
-              <span class="inline-block bg-[#E8D7EC] text-[#1E1E1E] text-[11px] font-semibold px-2.5 py-[5px] rounded-full leading-normal max-w-[75px] mb-5 whitespace-nowrap">
-                Exclusive
-              </span>
-
-            {% elsif product.tags contains 'Popular Choice' %}
-              <span class="inline-block bg-[#EADCD9] text-[#1E1E1E] text-[11px] font-semibold px-2.5 py-[5px] rounded-full leading-normal max-w-[100px] mb-5 whitespace-nowrap">
-                Popular Choice
-              </span>
-            {% endif %}
+             {% render 'product-badges', product: product %}
               <div class="rounded-xl  h-full flex flex-col gap-[8px]!">
                 <a href="{{ product.url }}" class="block group text-center">
                   <p
-                    class="inline-block border border-[#2A5072] text-[#2A5072] text-[13px] font-normal px-3.5 py-1 mx-1 my-4 rounded-full leading-none"
+                    class="inline-block border border-[#2A5072] text-[#2A5072] text-[13px] font-normal px-3.5 py-1 mx-1 my-4 rounded-full leading-none text-center! "
                   >
-                    Retinol + Vitamin E
+                     {{ product.metafields.custom.product_ingredients }}
                   </p>
 
                   <h3 class="text-[#2A5072]! text-[20px]!  not-italic font-semibold! leading-normal ">
-                    {{ product.title | escape | truncatewords: 3 }}
+                     {{ product.title | escape | truncatewords: 4, ""}}
                   </h3>
                   <div class="mt-1">
                     {% if v.compare_at_price > v.price %}
-                      <span class="text-[#2A5072] text-center  text-[14px]! not-italic font-bold leading-[12px]"
+                      <span class="text-[#2A5072] text-center  text-[14px]! not-italic font-medium leading-[12px]"
                         >Only for {{ v.price | money_without_trailing_zeros }}
 
                       </span>
@@ -316,9 +285,11 @@
     function setup() {
       if (mq.matches && !root._swiper) {
         root._swiper = new Swiper(root, {
-          slidesPerView: 1.3,   
-          spaceBetween: 22,
-          centeredSlides: true,
+          slidesPerView: 1.4,   
+          spaceBetween: 26,
+          centeredSlides: false,
+          slidesOffsetBefore: 30,
+          slidesOffsetAfter: 26,
           loop: false,
           grabCursor: true,
           pagination: { el: root.querySelector('.swiper-pagination'), clickable: true },

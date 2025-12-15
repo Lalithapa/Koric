@@ -26,14 +26,14 @@
             "thumbnail_position": "right",
             "thumbnail_width": 44,
             "aspect_ratio": "1/1.25",
-            "constrain_to_viewport": false,
+            "constrain_to_viewport": true,
             "media_fit": "contain",
             "media_radius": 20,
             "extend_media": false,
             "zoom": true,
             "video_loop": true,
             "hide_variants": true,
-            "padding-block-start": 16,
+            "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 16,
             "padding-inline-end": 16
@@ -142,9 +142,38 @@
                   },
                   "blocks": {}
                 },
+                "product_label_DdtYBG": {
+                  "type": "_product-label",
+                  "name": "Product Label",
+                  "settings": {
+                    "padding-block-start": 0,
+                    "padding-block-end": 0
+                  },
+                  "blocks": {}
+                },
+                "custom_liquid_TnEi3G": {
+                  "type": "custom-liquid",
+                  "name": "t:names.custom_liquid",
+                  "settings": {
+                    "custom_liquid": "{% if product.metafields.custom.short_info != blank %}\n<p class=\"text-[#285B8A] text-[14px] font-normal leading-[22px]\">{{ product.metafields.custom.short_info }}</p>\n{% endif %}"
+                  },
+                  "blocks": {}
+                },
                 "judge_me_reviews_preview_badge_E6wEHr": {
                   "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
                   "settings": {}
+                },
+                "divider_AKGYm8": {
+                  "type": "_divider",
+                  "name": "t:names.divider",
+                  "settings": {
+                    "thickness": 1,
+                    "corner_radius": "square",
+                    "width_percent": 100,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0
+                  },
+                  "blocks": {}
                 },
                 "text_hJJQcg": {
                   "type": "text",
@@ -172,12 +201,28 @@
                     "descriptive_text": "product_description"
                   },
                   "blocks": {}
+                },
+                "divider_AVX8cf": {
+                  "type": "_divider",
+                  "name": "t:names.divider",
+                  "settings": {
+                    "thickness": 1,
+                    "corner_radius": "square",
+                    "width_percent": 100,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0
+                  },
+                  "blocks": {}
                 }
               },
               "block_order": [
                 "text_xrnftG",
+                "product_label_DdtYBG",
+                "custom_liquid_TnEi3G",
                 "judge_me_reviews_preview_badge_E6wEHr",
-                "text_hJJQcg"
+                "divider_AKGYm8",
+                "text_hJJQcg",
+                "divider_AVX8cf"
               ]
             },
             "price_mLqrQG": {
@@ -278,7 +323,7 @@
               "settings": {
                 "icon": "plus",
                 "dividers": true,
-                "type_preset": "h5",
+                "type_preset": "h4",
                 "inherit_color_scheme": true,
                 "color_scheme": "",
                 "border": "none",
@@ -291,23 +336,64 @@
                 "padding-inline-end": 0
               },
               "blocks": {
+                "accordion_row_qhg8wz": {
+                  "type": "_accordion-row",
+                  "name": "t:names.accordion_row",
+                  "settings": {
+                    "heading": "What to Expect",
+                    "open_by_default": false,
+                    "icon": "none",
+                    "width": 200
+                  },
+                  "blocks": {
+                    "text_Mr9Xwy": {
+                      "type": "text",
+                      "settings": {
+                        "text": "{{ closest.product.metafields.custom.what_to_expect | metafield_tag }}",
+                        "width": "100%",
+                        "max_width": "none",
+                        "alignment": "left",
+                        "type_preset": "rte",
+                        "font": "var(--font-body--family)",
+                        "font_size": "1rem",
+                        "line_height": "normal",
+                        "letter_spacing": "normal",
+                        "case": "none",
+                        "wrap": "pretty",
+                        "color": "var(--color-foreground)",
+                        "background": false,
+                        "background_color": "#00000026",
+                        "corner_radius": 0,
+                        "padding-block-start": 0,
+                        "padding-block-end": 0,
+                        "padding-inline-start": 0,
+                        "padding-inline-end": 0,
+                        "descriptive_text": ""
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_Mr9Xwy"
+                  ]
+                },
                 "accordion_row_NjTMQH": {
                   "type": "_accordion-row",
                   "settings": {
                     "heading": "Get to know me",
                     "open_by_default": false,
                     "icon": "none",
-                    "width": 20
+                    "width": 200
                   },
                   "blocks": {
                     "text_qmHREM": {
                       "type": "text",
                       "settings": {
-                        "text": "<p>{{ closest.product.metafields.custom.get_to_know_me | metafield_tag }}</p>",
+                        "text": "{{ closest.product.metafields.custom.get_to_know_me | metafield_tag }}",
                         "width": "fit-content",
-                        "max_width": "narrow",
+                        "max_width": "normal",
                         "alignment": "left",
-                        "type_preset": "custom",
+                        "type_preset": "rte",
                         "font": "var(--font-body--family)",
                         "font_size": "0.875rem",
                         "line_height": "normal",
@@ -320,7 +406,7 @@
                         "corner_radius": 0,
                         "padding-block-start": 0,
                         "padding-block-end": 0,
-                        "padding-inline-start": 20,
+                        "padding-inline-start": 0,
                         "padding-inline-end": 0,
                         "descriptive_text": ""
                       },
@@ -331,47 +417,6 @@
                     "text_qmHREM"
                   ]
                 },
-                "accordion_row_qhg8wz": {
-                  "type": "_accordion-row",
-                  "name": "t:names.accordion_row",
-                  "settings": {
-                    "heading": "Results to expect",
-                    "open_by_default": false,
-                    "icon": "none",
-                    "width": 20
-                  },
-                  "blocks": {
-                    "text_Mr9Xwy": {
-                      "type": "text",
-                      "settings": {
-                        "text": "<p>{{ closest.product.metafields.custom.results_to_expect | metafield_tag }}</p>",
-                        "width": "100%",
-                        "max_width": "normal",
-                        "alignment": "left",
-                        "type_preset": "rte",
-                        "font": "var(--font-body--family)",
-                        "font_size": "1rem",
-                        "line_height": "normal",
-                        "letter_spacing": "normal",
-                        "case": "none",
-                        "wrap": "pretty",
-                        "color": "var(--color-foreground)",
-                        "background": false,
-                        "background_color": "#00000026",
-                        "corner_radius": 0,
-                        "padding-block-start": 0,
-                        "padding-block-end": 0,
-                        "padding-inline-start": 20,
-                        "padding-inline-end": 0,
-                        "descriptive_text": ""
-                      },
-                      "blocks": {}
-                    }
-                  },
-                  "block_order": [
-                    "text_Mr9Xwy"
-                  ]
-                },
                 "accordion_row_RDjbMD": {
                   "type": "_accordion-row",
                   "name": "t:names.accordion_row",
@@ -379,13 +424,13 @@
                     "heading": "How to use",
                     "open_by_default": false,
                     "icon": "none",
-                    "width": 20
+                    "width": 200
                   },
                   "blocks": {
                     "text_PWk3Lf": {
                       "type": "text",
                       "settings": {
-                        "text": "<p>{{ closest.product.metafields.custom.how_to_use | metafield_tag }}</p>",
+                        "text": "{{ closest.product.metafields.custom.how_to_use | metafield_tag }}",
                         "width": "100%",
                         "max_width": "normal",
                         "alignment": "left",
@@ -402,7 +447,7 @@
                         "corner_radius": 0,
                         "padding-block-start": 0,
                         "padding-block-end": 0,
-                        "padding-inline-start": 20,
+                        "padding-inline-start": 0,
                         "padding-inline-end": 0,
                         "descriptive_text": ""
                       },
@@ -417,16 +462,16 @@
                   "type": "_accordion-row",
                   "name": "t:names.accordion_row",
                   "settings": {
-                    "heading": "Pro tips",
+                    "heading": "Who is it for?",
                     "open_by_default": false,
                     "icon": "none",
-                    "width": 20
+                    "width": 200
                   },
                   "blocks": {
                     "text_iwM8jt": {
                       "type": "text",
                       "settings": {
-                        "text": "<p>{{ closest.product.metafields.custom.pro_tips | metafield_tag }}</p>",
+                        "text": "{{ closest.product.metafields.custom.who_is_it_for | metafield_tag }}",
                         "width": "100%",
                         "max_width": "normal",
                         "alignment": "left",
@@ -443,7 +488,7 @@
                         "corner_radius": 0,
                         "padding-block-start": 0,
                         "padding-block-end": 0,
-                        "padding-inline-start": 20,
+                        "padding-inline-start": 0,
                         "padding-inline-end": 0,
                         "descriptive_text": ""
                       },
@@ -458,16 +503,16 @@
                   "type": "_accordion-row",
                   "name": "t:names.accordion_row",
                   "settings": {
-                    "heading": "Whats inside",
+                    "heading": "The Koric Difference",
                     "open_by_default": false,
                     "icon": "none",
-                    "width": 20
+                    "width": 200
                   },
                   "blocks": {
                     "text_ifMUMJ": {
                       "type": "text",
                       "settings": {
-                        "text": "<p>{{ closest.product.metafields.custom.whats_inside | metafield_tag }}</p>",
+                        "text": "{{ closest.product.metafields.custom.the_koric_difference | metafield_tag }}",
                         "width": "100%",
                         "max_width": "normal",
                         "alignment": "left",
@@ -484,7 +529,7 @@
                         "corner_radius": 0,
                         "padding-block-start": 0,
                         "padding-block-end": 0,
-                        "padding-inline-start": 20,
+                        "padding-inline-start": 0,
                         "padding-inline-end": 0,
                         "descriptive_text": ""
                       },
@@ -497,8 +542,8 @@
                 }
               },
               "block_order": [
-                "accordion_row_NjTMQH",
                 "accordion_row_qhg8wz",
+                "accordion_row_NjTMQH",
                 "accordion_row_RDjbMD",
                 "accordion_row_UwLqkY",
                 "accordion_row_4MVAAm"
@@ -530,9 +575,11 @@
       },
       "custom_css": [
         "h1 {font-size: clamp(26px, 3vw, 28px) !important;}",
+        "ul {list-style: disc;}",
         "span.svg-wrapper.add-to-cart-icon {display: none;}",
         "#product_description_text span {font-weight: 300; letter-spacing: 0.5px;}",
-        ".metafield-multi_line_text_field {font-weight: 300; opacity: 0.8; letter-spacing: 0.7px; word-spacing: 2px;}"
+        ".metafield-multi_line_text_field {font-weight: 300; opacity: 0.8; letter-spacing: 0.7px; word-spacing: 2px;}",
+        "media-gallery.spacing-style.sticky-content.media-gallery--two-column.media-gallery--grid {margin-top: 50px;}"
       ],
       "settings": {
         "content_width": "content-center-aligned",
@@ -543,6 +590,190 @@
         "color_scheme": "scheme-64a32c15-c0f6-4e04-9a56-5100bd6a9a68",
         "padding-block-start": 0,
         "padding-block-end": 0
+      }
+    },
+    "visible_radiance_xwx6tw": {
+      "type": "visible-radiance",
+      "blocks": {
+        "row_fakizG": {
+          "type": "row",
+          "settings": {
+            "badge": "{{ product.metafields.custom.product_usage_effect_list.value.title_1_label.value }}",
+            "title": "{{ product.metafields.custom.product_usage_effect_list.value.title_1.value }}",
+            "desc": "{{ product.metafields.custom.product_usage_effect_list.value.sub_body_1 | metafield_tag }}"
+          }
+        },
+        "row_Jwi9WE": {
+          "type": "row",
+          "settings": {
+            "badge": "{{ product.metafields.custom.product_usage_effect_list.value.title_2_label.value }}",
+            "title": "{{ product.metafields.custom.product_usage_effect_list.value.title_2.value }}",
+            "desc": "{{ product.metafields.custom.product_usage_effect_list.value.sub_body_2 | metafield_tag }}"
+          }
+        },
+        "row_KzEH6L": {
+          "type": "row",
+          "settings": {
+            "badge": "{{ product.metafields.custom.product_usage_effect_list.value.title_3_label.value }}",
+            "title": "{{ product.metafields.custom.product_usage_effect_list.value.title_3.value }}",
+            "desc": "{{ product.metafields.custom.product_usage_effect_list.value.sub_body_3 | metafield_tag }}"
+          }
+        }
+      },
+      "block_order": [
+        "row_fakizG",
+        "row_Jwi9WE",
+        "row_KzEH6L"
+      ],
+      "name": "Visible radiance",
+      "settings": {
+        "heading": "{{ product.metafields.custom.product_usage_effect_list.value.header_text.value }}",
+        "image": "{{ product.metafields.custom.product_usage_effect_list.value.image.value }}",
+        "image_alt": "Before / After skin Desktop",
+        "image_mobile": "{{ product.metafields.custom.product_usage_effect_list.value.image.value }}",
+        "image_alt_mobile": "Before / After skin Mobile",
+        "link_url": "shopify://collections/all-product",
+        "link_label": "BROWSE ALL",
+        "bg": "#274b6b"
+      }
+    },
+    "image_collage_3up_NjCEep": {
+      "type": "image-collage-3up",
+      "name": "Product Features Collage",
+      "settings": {
+        "hero_img": "{{ product.metafields.custom.media_creatives.value.full_image_desktop.value }}",
+        "hero_img_mobile": "{{ product.metafields.custom.media_creatives.value.full_image_mobile.value }}",
+        "hero_alt": "{{ product.title }} Wide",
+        "left_img": "{{ product.metafields.custom.media_creatives.value.left_image_desktop.value }}",
+        "left_img_mobile": "{{ product.metafields.custom.media_creatives.value.left_image_mobile.value }}",
+        "left_alt": "{{ product.title }} Left",
+        "right_img": "{{ product.metafields.custom.media_creatives.value.right_image_desktop.value }}",
+        "right_img_mobile": "{{ product.metafields.custom.media_creatives.value.right_image_mobile.value }}",
+        "right_alt": "{{ product.title }} Right"
+      }
+    },
+    "clinically_backed_collage_7Emc4p": {
+      "type": "clinically-backed-collage",
+      "blocks": {
+        "ingredient_RJAF7A": {
+          "type": "ingredient",
+          "settings": {
+            "title": "{{ product.metafields.custom.key_ingredients_blocks_1.value.header.value }}",
+            "subtitle": "{{ product.metafields.custom.key_ingredients_blocks_1.value.subtext.value }}",
+            "image": "{{ product.metafields.custom.key_ingredients_blocks_1.value.image.value }}",
+            "image_alt": "Ingredient",
+            "footer_heading": "{{ product.metafields.custom.key_ingredients_blocks_1.value.essential_text.value }}",
+            "footer_text": "{{ product.metafields.custom.key_ingredients_blocks_1.value.essential_subtext.value }}"
+          }
+        },
+        "ingredient_6VMCRP": {
+          "type": "ingredient",
+          "settings": {
+            "title": "{{ product.metafields.custom.key_ingredients_blocks_2.value.header.value }}",
+            "subtitle": "{{ product.metafields.custom.key_ingredients_blocks_2.value.subtext.value }}",
+            "image": "{{ product.metafields.custom.key_ingredients_blocks_2.value.image.value }}",
+            "image_alt": "Ingredient",
+            "footer_heading": "{{ product.metafields.custom.key_ingredients_blocks_2.value.essential_text.value }}",
+            "footer_text": "{{ product.metafields.custom.key_ingredients_blocks_2.value.essential_subtext.value }}"
+          }
+        },
+        "ingredient_hYefJX": {
+          "type": "ingredient",
+          "settings": {
+            "title": "{{ product.metafields.custom.key_ingredients_blocks_3.value.header.value }}",
+            "subtitle": "{{ product.metafields.custom.key_ingredients_blocks_3.value.subtext.value }}",
+            "image": "{{ product.metafields.custom.key_ingredients_blocks_3.value.image.value }}",
+            "image_alt": "Ingredient",
+            "footer_heading": "{{ product.metafields.custom.key_ingredients_blocks_3.value.essential_text.value }}",
+            "footer_text": "{{ product.metafields.custom.key_ingredients_blocks_3.value.essential_subtext.value }}"
+          }
+        },
+        "ingredient_CJhCkw": {
+          "type": "ingredient",
+          "settings": {
+            "title": "{{ product.metafields.custom.key_ingredients_blocks_4.value.header.value }}",
+            "subtitle": "{{ product.metafields.custom.key_ingredients_blocks_4.value.subtext.value }}",
+            "image": "{{ product.metafields.custom.key_ingredients_blocks_4.value.image.value }}",
+            "image_alt": "Ingredient",
+            "footer_heading": "{{ product.metafields.custom.key_ingredients_blocks_4.value.essential_text.value }}",
+            "footer_text": "{{ product.metafields.custom.key_ingredients_blocks_4.value.essential_subtext.value }}"
+          }
+        }
+      },
+      "block_order": [
+        "ingredient_RJAF7A",
+        "ingredient_6VMCRP",
+        "ingredient_hYefJX",
+        "ingredient_CJhCkw"
+      ],
+      "name": "Clinically Backed",
+      "settings": {
+        "heading": "Clinically backed  ingredients",
+        "subheading": "Each Koric Cleansing Bar is formulated with clinically validated actives that do more than cleanse — they repair, brighten, and balance the skin barrier."
+      }
+    },
+    "responsive_banner_RdrLHj": {
+      "type": "responsive-banner",
+      "blocks": {
+        "banner_3WmxYq": {
+          "type": "banner",
+          "settings": {
+            "desktop_image": "{{ product.metafields.custom.media_creatives.value.a_main_desktop.value }}",
+            "mobile_image": "{{ product.metafields.custom.media_creatives.value.a_main_mobile.value }}",
+            "alt": "{{ product.title }} {{ product.vendor }} creatives",
+            "link": "#",
+            "link_target": "_self"
+          }
+        }
+      },
+      "block_order": [
+        "banner_3WmxYq"
+      ],
+      "name": "Responsive Banner",
+      "settings": {}
+    },
+    "1762243505622773bc": {
+      "type": "_blocks",
+      "blocks": {
+        "judge_me_reviews_review_widget_cyM77Y": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "real_data",
+            "max_width": 1200,
+            "show_shop_reviews": true,
+            "empty_state": "other_products_reviews"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_cyM77Y"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 54,
+        "padding-block-end": 54
       }
     },
     "product_recommendations_qggXJq": {
@@ -667,7 +898,6 @@
       "block_order": [
         "text_cbcgyb"
       ],
-      "disabled": true,
       "name": "t:names.product_recommendations",
       "settings": {
         "product": "{{ closest.product }}",
@@ -687,199 +917,15 @@
         "padding-block-start": 48,
         "padding-block-end": 48
       }
-    },
-    "visible_radiance_xwx6tw": {
-      "type": "visible-radiance",
-      "blocks": {
-        "row_fakizG": {
-          "type": "row",
-          "settings": {
-            "badge": "7 days",
-            "title": "Visibly Brightens Skin",
-            "desc": "Reduces tan and dullness\nInstantly improves clarity and softness\nSkin feels smoother and refreshed"
-          }
-        },
-        "row_Jwi9WE": {
-          "type": "row",
-          "settings": {
-            "badge": "4 weeks",
-            "title": "Refines Texture + Restores Balance",
-            "desc": "Reduces tan and dullness\nInstantly improves clarity and softness\nSkin feels smoother and refreshed"
-          }
-        },
-        "row_KzEH6L": {
-          "type": "row",
-          "settings": {
-            "badge": "3 months",
-            "title": "Long-Term Brightness + Barrier Strength",
-            "desc": "Reduces tan and dullness\nInstantly improves clarity and softness\nSkin feels smoother and refreshed"
-          }
-        }
-      },
-      "block_order": [
-        "row_fakizG",
-        "row_Jwi9WE",
-        "row_KzEH6L"
-      ],
-      "name": "Visible radiance",
-      "settings": {
-        "heading": "Visible radiance in <br>  just 7 days",
-        "image": "shopify://shop_images/Screenshot_2025-10-30_at_1.46.10_PM_1.png",
-        "image_alt": "Before / After skin Desktop",
-        "image_mobile": "shopify://shop_images/mobileba.png",
-        "image_alt_mobile": "Before / After skin Mobile",
-        "link_url": "shopify://collections/all-product",
-        "link_label": "BROWSE ALL",
-        "bg": "#274b6b"
-      }
-    },
-    "image_collage_3up_yf6YA3": {
-      "type": "image-collage-3up",
-      "name": "Product Features Collage",
-      "settings": {
-        "hero_img": "shopify://shop_images/skin-care.png",
-        "hero_img_mobile": "shopify://shop_images/soap_2f145f5b-2785-4707-b375-009a1a2906f3.png",
-        "hero_alt": "Your skin needs morethan cleansing",
-        "left_img": "shopify://shop_images/soap.png",
-        "left_img_mobile": "shopify://shop_images/Frame_38448.png",
-        "left_alt": "Koric Product image",
-        "right_img": "shopify://shop_images/Dual-action.png",
-        "right_img_mobile": "shopify://shop_images/Frame_38434.png",
-        "right_alt": "Smart Dual-ActionFormula"
-      }
-    },
-    "clinically_backed_collage_7Emc4p": {
-      "type": "clinically-backed-collage",
-      "blocks": {
-        "ingredient_RJAF7A": {
-          "type": "ingredient",
-          "settings": {
-            "title": "Alpha Arbutin",
-            "subtitle": "Visibly brightens and evens skin tone",
-            "image": "shopify://shop_images/ingredient_1.png",
-            "image_alt": "Ingredient molecule structure",
-            "footer_heading": "Why it's essential",
-            "footer_text": "Targets hyperpigmentation, promotes uniform radiance, and reveals a more luminous"
-          }
-        },
-        "ingredient_6VMCRP": {
-          "type": "ingredient",
-          "settings": {
-            "title": "Niacinamide (Vitamin B3)",
-            "subtitle": "Strengthens skin barrier + re nes texturet",
-            "image": "shopify://shop_images/ingredient_2.png",
-            "image_alt": "Ingredient molecule structure",
-            "footer_heading": "Why it's essential",
-            "footer_text": "A stable, water-soluble form of Vitamin B3 that’s easily absorbed to strengthen and soothe the skin barrier."
-          }
-        },
-        "ingredient_GPRp3P": {
-          "type": "ingredient",
-          "settings": {
-            "title": "Glutathione",
-            "subtitle": "Nourishes and replenishes the skin",
-            "image": "shopify://shop_images/ingredient_3.png",
-            "image_alt": "Ingredient molecule structure",
-            "footer_heading": "Why it's essential",
-            "footer_text": "A traditional Korean skincare ingredient known for its brightening and hydrating properties - maintaining skin vitality"
-          }
-        },
-        "ingredient_xenJzN": {
-          "type": "ingredient",
-          "settings": {
-            "title": "Vitamin C",
-            "subtitle": "Powerful antioxidant duo for glow",
-            "image": "shopify://shop_images/ingredient_1.png",
-            "image_alt": "Ingredient molecule structure",
-            "footer_heading": "Why it's essential",
-            "footer_text": "L-Glutathione and Ascorbic Acid - active, highly absorbable forms that support bright, healthy, and even-toned skin."
-          }
-        }
-      },
-      "block_order": [
-        "ingredient_RJAF7A",
-        "ingredient_6VMCRP",
-        "ingredient_GPRp3P",
-        "ingredient_xenJzN"
-      ],
-      "name": "Clinically Backed",
-      "settings": {
-        "heading": "Clinically backed <br> ingredients",
-        "subheading": "Each Koric Cleansing Bar is formulated with clinically validated actives that do more than cleanse — they repair, brighten, and balance the skin barrier."
-      }
-    },
-    "responsive_banner_RdrLHj": {
-      "type": "responsive-banner",
-      "blocks": {
-        "banner_3WmxYq": {
-          "type": "banner",
-          "settings": {
-            "desktop_image": "shopify://shop_images/choose_best.png",
-            "mobile_image": "shopify://shop_images/choose_best_mobile.png",
-            "alt": "Banner",
-            "link": "#",
-            "link_target": "_self"
-          }
-        }
-      },
-      "block_order": [
-        "banner_3WmxYq"
-      ],
-      "name": "Responsive Banner",
-      "settings": {}
-    },
-    "1762243505622773bc": {
-      "type": "_blocks",
-      "blocks": {
-        "judge_me_reviews_review_widget_cyM77Y": {
-          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "settings": {
-            "review_data": "real_data",
-            "max_width": 1200,
-            "show_shop_reviews": true,
-            "empty_state": "other_products_reviews"
-          }
-        }
-      },
-      "block_order": [
-        "judge_me_reviews_review_widget_cyM77Y"
-      ],
-      "settings": {
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "flex-start",
-        "vertical_alignment": "center",
-        "align_baseline": false,
-        "horizontal_alignment_flex_direction_column": "flex-start",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 12,
-        "section_width": "page-width",
-        "section_height": "",
-        "section_height_custom": 50,
-        "color_scheme": "",
-        "background_media": "none",
-        "video_position": "cover",
-        "background_image_position": "cover",
-        "border": "none",
-        "border_width": 1,
-        "border_opacity": 100,
-        "border_radius": 0,
-        "toggle_overlay": false,
-        "overlay_color": "#00000026",
-        "overlay_style": "solid",
-        "gradient_direction": "to top",
-        "padding-block-start": 54,
-        "padding-block-end": 54
-      }
     }
   },
   "order": [
     "main",
-    "product_recommendations_qggXJq",
     "visible_radiance_xwx6tw",
-    "image_collage_3up_yf6YA3",
+    "image_collage_3up_NjCEep",
     "clinically_backed_collage_7Emc4p",
     "responsive_banner_RdrLHj",
-    "1762243505622773bc"
+    "1762243505622773bc",
+    "product_recommendations_qggXJq"
   ]
 }

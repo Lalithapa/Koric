@@ -21,18 +21,18 @@
   }
 {%- endstyle -%}
 <section id="ba-swiper-{{ section.id }}" class="w-full section-{{ section.id }}-margin section-{{ section.id }}-padding" style="background-color: {{ section.settings.bg | default: '#F7F5F2' }}">
-  <div class="mx-auto max-w-full  lg:py-10">
+  <div class="mx-auto max-w-full ">
     {% if section.settings.heading != blank %}
-      <h2 class=" text-center text-[26px]! lg:text-[38px]! lg:font-medium! font-bold! text-[#274b6b]! leading-[1.2]! capitalize!">{{ section.settings.heading }}</h2>
+      <h2 class=" text-center text-[26px]! lg:text-[38px]! lg:font-medium! font-bold! text-[#274b6b]! leading-[1.2]! capitalize! main-text-header">{{ section.settings.heading }}</h2>
     {% endif %}
     {% if section.settings.subheading != blank %}
-      <p class="text-[#2A5072]! text-center  lg:text-[18px]! text-[14px] not-italic font-medium lg:leading-[34px]">{{ section.settings.subheading }}<svg class ="inline-block! ml-2!"xmlns="http://www.w3.org/2000/svg" width="13" height="12" viewBox="0 0 13 12" fill="none">
+      <p class="text-[#2A5072]! text-center  lg:text-[18px]! text-[14px] not-italic font-medium lg:leading-[34px] lg:mt-4 mt-1 mb-10 lg:mb-14">{{ section.settings.subheading }}<svg class ="inline-block! ml-2!"xmlns="http://www.w3.org/2000/svg" width="13" height="12" viewBox="0 0 13 12" fill="none">
       <path d="M0.799805 5.09111C0.357977 5.09111 -0.000195286 5.44929 -0.000195324 5.89111C-0.000195363 6.33294 0.357977 6.69111 0.799805 6.69111L0.799805 5.89111L0.799805 5.09111ZM12.3655 6.4568C12.6779 6.14438 12.6779 5.63785 12.3655 5.32543L7.27432 0.23426C6.9619 -0.0781597 6.45537 -0.0781598 6.14295 0.23426C5.83053 0.546679 5.83053 1.05321 6.14295 1.36563L10.6684 5.89111L6.14295 10.4166C5.83053 10.729 5.83053 11.2355 6.14295 11.548C6.45537 11.8604 6.9619 11.8604 7.27432 11.548L12.3655 6.4568ZM0.799805 5.89111L0.799805 6.69111L11.7998 6.69111L11.7998 5.89111L11.7998 5.09111L0.799805 5.09111L0.799805 5.89111Z" fill="#2A5072"/>
       </svg></p>
     {% endif %}
 
     <!-- Swiper -->
-    <div class="swiper ba-swiper overflow-hidden lg:mt-14 mt-10 mx-auto section section--page-width ">
+    <div class="swiper ba-swiper overflow-hidden relative !overflow-x-hidden">
       <div class="swiper-wrapper">
         {% for block in section.blocks %}
           <div
@@ -40,12 +40,12 @@
             {{ block.shopify_attributes }}
           >
             <!-- Slider container fills the slide -->
-            <div class="relative m-0 w-full h-[300px] lg:h-[577px]">
+            <div class="relative m-0 w-full h-[250px] lg:h-[500px]">
               <!-- BEFORE -->
               <div class="absolute inset-0 flex items-center justify-center overflow-hidden">
                 {% if block.settings.before_image %}
                   <img
-                    class="w-full h-full object-cover select-none pointer-events-none"
+                    class="w-full h-full object-cover select-none pointer-events-none aspect-square lg:aspect-auto"
                     src="{{ block.settings.before_image | image_url: width: 1600 }}"
                     alt="{{ block.settings.before_alt }}"
                     loading="lazy"
@@ -53,7 +53,7 @@
                     height="auto"
                   >
                 {% endif %}
-                <div class="absolute left-5 top-[85%] z-[5]  text-[24px]! font-semibold text-[#2A5072]! px-5 py-2 r tracking-[.12em]">
+                <div class="absolute left-5 top-[85%] z-[5]  lg:text-[24px]! text-[16px]! font-semibold text-[#2A5072]! px-5 py-2 r tracking-[.12em]">
                   {{ block.settings.before_label }}
                 </div>
               </div>
@@ -62,7 +62,7 @@
               <div class="absolute inset-0 flex items-center justify-center overflow-hidden [clip-path:inset(0_50%_0_0)]">
                 {% if block.settings.after_image %}
                   <img
-                    class="w-full h-full object-cover select-none pointer-events-none"
+                    class="w-full h-full object-cover select-none pointer-events-none aspect-square lg:aspect-auto"
                     src="{{ block.settings.after_image | image_url: width: 1600 }}"
                     alt="{{ block.settings.after_alt }}"
                     loading="lazy"
@@ -70,7 +70,7 @@
                     height="auto"
                   >
                 {% endif %}
-                <div class="absolute right-5 top-[85%] z-[3]  text-[24px]! font-semibold text-[#2A5072]! px-5 py-2 rounded-[.3rem] tracking-[.12em]">
+                <div class="absolute right-5 top-[85%] z-[3]  lg:text-[24px]! lg:text-[16px]! font-semibold text-[#2A5072]! px-5 py-2 rounded-[.3rem] tracking-[.12em]">
                   {{ block.settings.after_label }}
                 </div>
               </div>
@@ -111,16 +111,16 @@
 
       <!-- UI -->
       <div class="swiper-pagination hidden"></div>
-      <div class="swiper-button-prev block! after:hidden lg:left-[5.5%]! left-[3%]! text-white bg-[#2A5072] rounded-full lg:w-[30px]! lg:h-[30px]! w-[25px]! h-[25px]!">
-  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="#fff" class="w-8 h-8">
-    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-  </svg>
+      <div class="swiper-button-prev block! after:hidden lg:left-[15%]! left-[13%]!  bg-[#fff] rounded-full lg:w-[50px]! lg:h-[50px]! w-[25px]! h-[25px]! lg:p-4 p-1.5 ">
+  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12" viewBox="0 0 13 12" fill="none">
+<path d="M11.7998 5.09111C12.2416 5.09111 12.5998 5.44929 12.5998 5.89111C12.5998 6.33294 12.2416 6.69111 11.7998 6.69111L11.7998 5.89111L11.7998 5.09111ZM0.234119 6.4568C-0.0783005 6.14438 -0.0783005 5.63785 0.234119 5.32543L5.32529 0.23426C5.63771 -0.0781597 6.14424 -0.0781598 6.45666 0.23426C6.76908 0.546679 6.76908 1.05321 6.45666 1.36563L1.93118 5.89111L6.45666 10.4166C6.76908 10.729 6.76908 11.2355 6.45666 11.548C6.14424 11.8604 5.63771 11.8604 5.32529 11.548L0.234119 6.4568ZM11.7998 5.89111L11.7998 6.69111L0.799805 6.69111L0.799805 5.89111L0.799805 5.09111L11.7998 5.09111L11.7998 5.89111Z" fill="#2A5072"/>
+</svg>
 </div>
 
-<div class="swiper-button-next block! after:hidden lg:right-[5.5%]! right-[3%]! text-white bg-[#2A5072] rounded-full lg:w-[30px]! lg:h-[30px]! w-[25px]! h-[25px]!">
-  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="#fff" class="w-8 h-8">
-    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-  </svg>
+<div class="swiper-button-next block! after:hidden lg:right-[15%]! right-[13%]!  bg-white rounded-full  lg:w-[50px]! lg:h-[50px]! w-[25px]! h-[25px]! lg:p-4 p-1.5">
+  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12" viewBox="0 0 13 12" fill="none">
+<path d="M0.799805 5.09111C0.357977 5.09111 -0.000195286 5.44929 -0.000195324 5.89111C-0.000195363 6.33294 0.357977 6.69111 0.799805 6.69111L0.799805 5.89111L0.799805 5.09111ZM12.3655 6.4568C12.6779 6.14438 12.6779 5.63785 12.3655 5.32543L7.27432 0.23426C6.9619 -0.0781597 6.45537 -0.0781598 6.14295 0.23426C5.83053 0.546679 5.83053 1.05321 6.14295 1.36563L10.6684 5.89111L6.14295 10.4166C5.83053 10.729 5.83053 11.2355 6.14295 11.548C6.45537 11.8604 6.9619 11.8604 7.27432 11.548L12.3655 6.4568ZM0.799805 5.89111L0.799805 6.69111L11.7998 6.69111L11.7998 5.89111L11.7998 5.09111L0.799805 5.09111L0.799805 5.89111Z" fill="#2A5072"/>
+</svg>
 </div>
 
     </div>
@@ -135,47 +135,88 @@
 {% endunless %}
 
 <style>
-  /* Minimal CSS just for Swiper bullets color */
+
+
+  .main-text-header strong{
+    font-weight: 500 !important;
+  }
   #ba-swiper-{{ section.id }} .swiper-pagination-bullet{ background:#274b6b; }
+
+  
 </style>
 
 <script>
- 
+
 (function initBASwiper(){
+
   function initSliders(){
     const wrapper = document.querySelector('#ba-swiper-{{ section.id }} .ba-swiper');
     if(!wrapper || typeof Swiper === 'undefined') return;
 
+    /* Remove old swiper */
     if (wrapper.swiper) wrapper.swiper.destroy(true, true);
 
+    /* ---------------- SWIPER INIT ---------------- */
     const swiper = new Swiper(wrapper, {
-      slidesPerView: 1.2,
-      spaceBetween: 0,
+      slidesPerView: 1.5,
+      spaceBetween: 10,
       centeredSlides: true,
+      initialSlide: 1,
       loop: {{ section.settings.loop | json }},
       autoplay: {{ section.settings.autoplay | json }}
         ? { delay: {{ section.settings.autoplay_delay | times: 1000 }}, disableOnInteraction: false }
         : false,
-      pagination: { el: wrapper.querySelector(".swiper-pagination"), clickable: true },
+      pagination: {
+        el: wrapper.querySelector(".swiper-pagination"),
+        clickable: true
+      },
       navigation: {
         nextEl: wrapper.querySelector(".swiper-button-next"),
         prevEl: wrapper.querySelector(".swiper-button-prev")
       },
       allowTouchMove: false,
-      simulateTouch: false
+      simulateTouch: false,
+      watchOverflow: true,
     });
 
-    // Drag logic
+
+    /* 🔥 SWIPER FIX: Recalculate after ALL IMAGES loaded */
+    const imgs = wrapper.querySelectorAll('img');
+    let loaded = 0;
+
+    imgs.forEach(img => {
+      if (img.complete) {
+        loaded++;
+        if (loaded === imgs.length) fixSwiper();
+      } else {
+        img.onload = () => {
+          loaded++;
+          if (loaded === imgs.length) fixSwiper();
+        };
+      }
+    });
+
+    function fixSwiper(){
+      setTimeout(() => {
+        swiper.update();
+        swiper.slideTo(1, 0); 
+      }, 30);
+    }
+
+
+    /* ---------------- BEFORE/AFTER DRAG ---------------- */
     wrapper.querySelectorAll('.swiper-slide .relative').forEach(wrap => {
+
       const handle = wrap.querySelector('.slider-handle');
       const line   = wrap.querySelector('.slider-line');
       const before = wrap.querySelector(':scope > div:nth-child(1)');
       const after  = wrap.querySelector(':scope > div:nth-child(2)');
+
       if (!handle || !line || !before || !after) return;
 
-      // prevent image dragging / text selection inside slide
       wrap.style.userSelect = 'none';
       [...wrap.querySelectorAll('img')].forEach(img => img.setAttribute('draggable','false'));
+
       handle.style.touchAction = 'none';
       line.style.touchAction = 'none';
 
@@ -184,26 +225,26 @@
       const set = (x) => {
         const r = wrap.getBoundingClientRect();
         let off = x - r.left;
-        if (off < 0) off = 0;
-        if (off > r.width) off = r.width;
+        off = Math.max(0, Math.min(off, r.width));
         const pct = (off / r.width) * 100;
+
         handle.style.left = pct + '%';
         line.style.left = pct + '%';
+
         before.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
         after.style.clipPath  = `inset(0 0 0 ${pct}%)`;
       };
 
       const start = (e) => {
         dragging = true;
-        // stop text selection / scroll / swiper interference
         e.preventDefault();
         e.stopPropagation();
         document.addEventListener('selectstart', preventSelect);
         document.body.style.userSelect = 'none';
+
         handle.style.transition = 'none';
         line.style.transition = 'none';
 
-        // if user taps/clicks not exactly centered, set immediately
         const pointX = e.touches ? e.touches[0].clientX : e.clientX;
         set(pointX);
       };
@@ -211,65 +252,73 @@
       const end = () => {
         if (!dragging) return;
         dragging = false;
+
         document.removeEventListener('selectstart', preventSelect);
         document.body.style.userSelect = '';
+
         handle.style.transition = 'left .3s';
         line.style.transition = 'left .3s';
       };
 
       const move = (e) => {
         if (!dragging) return;
-        e.preventDefault(); // needed on touch to stop page scroll
+        e.preventDefault();
         const x = e.touches ? e.touches[0].clientX : e.clientX;
         set(x);
       };
 
       const preventSelect = (e) => e.preventDefault();
 
-      // Mouse events
+      /* mouse */
       handle.addEventListener('mousedown', start);
       line.addEventListener('mousedown', start);
       window.addEventListener('mousemove', move, { passive: false });
       window.addEventListener('mouseup', end);
 
-      // Touch events (passive:false so we can preventDefault)
+      /* touch */
       handle.addEventListener('touchstart', start, { passive: false });
       line.addEventListener('touchstart', start, { passive: false });
       window.addEventListener('touchmove', move, { passive: false });
-      window.addEventListener('touchend', end, { passive: true });
-      window.addEventListener('touchcancel', end, { passive: true });
+      window.addEventListener('touchend', end);
+      window.addEventListener('touchcancel', end);
 
-      // Click/tap anywhere on wrap to jump handle
+      /* click anywhere */
       wrap.addEventListener('mousedown', (e) => {
         if (e.target === handle || e.target === line) return;
         set(e.clientX);
       });
+
       wrap.addEventListener('touchstart', (e) => {
         if (e.target === handle || e.target === line) return;
         if (!e.touches) return;
         set(e.touches[0].clientX);
       }, { passive: true });
 
-      // init center
-      handle.style.left = '50%';
-      line.style.left = '50%';
-      before.style.clipPath = 'inset(0 50% 0 0)';
-      after.style.clipPath  = 'inset(0 0 0 50%)';
+      /* INITIAL position fix */
+      requestAnimationFrame(() => {
+        handle.style.left = '50%';
+        line.style.left = '50%';
+        before.style.clipPath = 'inset(0 50% 0 0)';
+        after.style.clipPath  = 'inset(0 0 0 50%)';
+      });
     });
   }
 
   function waitForSwiper(){
-    if (typeof Swiper !== 'undefined') { initSliders(); }
+    if (typeof Swiper !== 'undefined') initSliders();
     else setTimeout(waitForSwiper, 150);
   }
+
   waitForSwiper();
 
   document.addEventListener('shopify:section:load', waitForSwiper);
   document.addEventListener('shopify:section:reorder', waitForSwiper);
-})
 
-();
+})();
+
 </script>
+
+
 {% schema %}
 {
   "name": "Before/After Swiper",

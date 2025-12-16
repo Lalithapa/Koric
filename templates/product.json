@@ -631,9 +631,10 @@
         "image": "{{ product.metafields.custom.product_usage_effect_list.value.image.value }}",
         "image_alt": "Before / After skin Desktop",
         "image_mobile": "{{ product.metafields.custom.product_usage_effect_list.value.image.value }}",
+        "subheading": "Powered by Korean actives that work with your skin — not against it.",
         "image_alt_mobile": "Before / After skin Mobile",
         "link_url": "shopify://collections/all-product",
-        "link_label": "BROWSE ALL",
+        "link_label": "Browse All",
         "bg": "#274b6b"
       }
     },

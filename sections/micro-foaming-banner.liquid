@@ -20,7 +20,7 @@
             {{ fallback | image_url: width: 1024 }} 1024w,
             {{ fallback | image_url: width: 1440 }} 1440w
           " sizes="100vw" alt="{{ section.settings.alt | escape }}" loading="lazy" width="{{ fallback.width }}"
-          height="{{ fallback.height }}" class="block w-full object-cover">
+          height="{{ fallback.height }}" class="block w-full 2xl:max-h-[650px] object-cover">
       </picture>
 
       {% if section.settings.show_overlay %}

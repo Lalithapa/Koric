@@ -1,0 +1,195 @@
+{% comment %}
+  Section: Clinically backed ingredients (Left text + Swiper cards)
+{% endcomment %}
+{% assign section_bg = section.settings.bg-color | default: '#EAF2FB' %}
+<style>
+    #cb-ingredients-{{ section.id }} , #cb-ingredients-{{ section.id }} article.h-full {
+        background-color: {{ section_bg }} !important;
+    }
+</style>
+
+<section
+  id="cb-ingredients-{{ section.id }}"
+  class="w-full section section--page-width py-16"
+>
+  <!-- Swiper CDN (scoped per section) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+  <div class="mx-auto w-full">
+    <div class="d-grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center overflow-hidden">
+      <!-- LEFT PANEL -->
+      <div class="lg:col-span-4">
+        <h2 class="text-[#1A3652] text-[28px] leading-[1.1] font-semibold lg:text-[34px]">
+          {{ section.settings.heading }}
+        </h2>
+
+        {% if section.settings.description != blank %}
+          <p class="mt-4 text-[#2A5072]/80 text-[14px] leading-[1.6] max-w-[320px]">
+            {{ section.settings.description }}
+          </p>
+        {% endif %}
+
+        <!-- NAV -->
+        <div class="mt-6 flex items-center gap-3">
+          <button
+            type="button"
+            class="cb-prev inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#2A5072]/20 bg-white/40 text-[#1A3652] hover:bg-white transition"
+            aria-label="Previous"
+          >
+            <span class="text-[18px] leading-none">←</span>
+          </button>
+
+          <button
+            type="button"
+            class="cb-next inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#2A5072]/20 bg-white/40 text-[#1A3652] hover:bg-white transition"
+            aria-label="Next"
+          >
+            <span class="text-[18px] leading-none">→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- RIGHT SLIDER -->
+      <div class="lg:col-span-8">
+        <div class="swiper cb-swiper overflow-visible!">
+          <div class="swiper-wrapper">
+            {% for block in section.blocks %}
+              <div class="swiper-slide" {{ block.shopify_attributes }}>
+                <article class="h-full">
+                  <!-- Top text -->
+                  <div class="px-1 text-left">
+                    <p class="font-[Groteska] text-[#1A3652] text-[18px] font-semibold lg:text-[32px] line-clamp-1">
+                      {{ block.settings.title }}
+                    </p>
+
+                    {% if block.settings.subline != blank %}
+                      <p class="mt-1 text-[#899DAF] text-[14px] italic">
+                        {{ block.settings.subline }}
+                      </p>
+                    {% endif %}
+
+                    {% if block.settings.body != blank %}
+                      <p class="mt-2 text-[#2A5072] text-[12px] leading-[1.6] max-w-[420px] mx-auto">
+                        {{ block.settings.body }}
+                      </p>
+                    {% endif %}
+                  </div>
+
+                  <!-- Image card -->
+                  <div class="mt-5">
+                    <div class="relative overflow-hidden rounded-2xl bg-white/20">
+                      {% if block.settings.image != blank %}
+                        <img
+                          src="{{ block.settings.image | image_url: width: 1200 }}"
+                          alt="{{ block.settings.title | escape }}"
+                          class="h-[260px] w-full object-cover lg:h-[300px]"
+                          loading="lazy"
+                        >
+                      {% else %}
+                        <div class="h-[260px] w-full lg:h-[300px] bg-white/40"></div>
+                      {% endif %}
+
+                      <!-- Pills -->
+                      <div class="absolute left-4 bottom-4 flex flex-col gap-2">
+                        {% if block.settings.tag_1 != blank %}
+                          <span class="inline-flex w-fit rounded-full bg-white/90 px-3 py-1 text-[11px] font-medium text-[#1A3652] shadow-sm">
+                            {{ block.settings.tag_1 }}
+                          </span>
+                        {% endif %}
+                        {% if block.settings.tag_2 != blank %}
+                          <span class="inline-flex w-fit rounded-full bg-white/90 px-3 py-1 text-[11px] font-medium text-[#1A3652] shadow-sm">
+                            {{ block.settings.tag_2 }}
+                          </span>
+                        {% endif %}
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <script>
+    (function () {
+      const root = document.querySelector('#cb-ingredients-{{ section.id }}');
+      if (!root) return;
+
+      const swiperEl = root.querySelector('.cb-swiper');
+      const nextEl = root.querySelector('.cb-next');
+      const prevEl = root.querySelector('.cb-prev');
+
+      if (!swiperEl) return;
+
+      new Swiper(swiperEl, {
+        speed: 650,
+        spaceBetween: 22,
+        grabCursor: true,
+        slidesPerView: 1.05,
+        centeredSlides: false,
+        navigation: { nextEl, prevEl },
+        breakpoints: {
+          768: { slidesPerView: 1.6 },
+          1024: { slidesPerView: 2.15 },
+          1280: { slidesPerView: 2.35 }
+        }
+      });
+    })();
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "Clinically backed Ing",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Clinically backed\ningredients"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Each Koric Cleansing Bar is formulated with clinically validated actives that do more than cleanse: they repair, brighten, and balance the skin barrier."
+    },
+     {
+      "type": "color",
+      "id": "bg-color",
+      "label": "Background Color",
+      "default": "#F5F7FA"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "ingredient",
+      "name": "Ingredient slide",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Alpha Arbutin" },
+        { "type": "text", "id": "subline", "label": "Small line (italic)", "default": "Visibly fades tan and uneven tone" },
+        { "type": "richtext", "id": "body", "label": "Description", "default": "<p>Why it’s Essential: A gold-standard brightening active that safely reduces sun-induced pigmentation, supports even tone, and improves skin clarity without irritation.</p>" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "tag_1", "label": "Tag 1", "default": "Brightening" },
+        { "type": "text", "id": "tag_2", "label": "Tag 2", "default": "Tone-evening" }
+      ]
+    }
+  ],
+  "max_blocks": 12,  
+  "presets": [
+    {
+      "name": "Clinically backed Ing",
+      "blocks": [
+        { "type": "ingredient" },
+        { "type": "ingredient" },
+        { "type": "ingredient" }
+      ]
+    }
+  ]
+}
+{% endschema %}

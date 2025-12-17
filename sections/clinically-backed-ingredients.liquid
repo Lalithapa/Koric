@@ -7,7 +7,9 @@
         background-color: {{ section_bg }} !important;
     }
 </style>
-
+{% capture lable_styling %}
+ inline-flex w-fit px-4 py-[7px] text-[14px] font-medium text-[#1A3652] rounded-[20px] bg-[linear-gradient(90deg,#E5F3FF_0%,#F4F4F4_50%,#E5F3FF_100%)] shadow-[0_1px_0_0_rgba(0,0,0,0.25)] backdrop-blur-sm
+{% endcapture %}
 <section
   id="cb-ingredients-{{ section.id }}"
   class="w-full section section--page-width py-16"
@@ -90,16 +92,14 @@
                       {% endif %}
 
                       <!-- Pills -->
-                      <div class="absolute left-4 bottom-4 flex flex-col gap-2">
-                        {% if block.settings.tag_1 != blank %}
-                          <span class="inline-flex w-fit rounded-full bg-white/90 px-3 py-1 text-[11px] font-medium text-[#1A3652] shadow-sm">
-                            {{ block.settings.tag_1 }}
-                          </span>
-                        {% endif %}
-                        {% if block.settings.tag_2 != blank %}
-                          <span class="inline-flex w-fit rounded-full bg-white/90 px-3 py-1 text-[11px] font-medium text-[#1A3652] shadow-sm">
-                            {{ block.settings.tag_2 }}
-                          </span>
+                      <div class="absolute left-4 bottom-4 flex flex-col gap-[7px]">
+                        {% if block.settings.tags != blank %}
+                          {% assign sdfjsdlf = block.settings.tags | replace: 'and ', ',' | split: ','  %}
+                          {% for text in sdfjsdlf %}
+                            <span class="{{ lable_styling }}{% if text == blank %} hidden!{% endif %}">
+                              {{ text }}
+                            </span>
+                          {% endfor %}
                         {% endif %}
                       </div>
                     </div>
@@ -175,8 +175,7 @@
         { "type": "text", "id": "subline", "label": "Small line (italic)", "default": "Visibly fades tan and uneven tone" },
         { "type": "richtext", "id": "body", "label": "Description", "default": "<p>Why it’s Essential: A gold-standard brightening active that safely reduces sun-induced pigmentation, supports even tone, and improves skin clarity without irritation.</p>" },
         { "type": "image_picker", "id": "image", "label": "Image" },
-        { "type": "text", "id": "tag_1", "label": "Tag 1", "default": "Brightening" },
-        { "type": "text", "id": "tag_2", "label": "Tag 2", "default": "Tone-evening" }
+        { "type": "text", "id": "tags", "label": "Tags", "info": "Upto 3 tags"}
       ]
     }
   ],

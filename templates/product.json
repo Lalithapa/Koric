@@ -653,64 +653,65 @@
         "right_alt": "{{ product.title }} Right"
       }
     },
-    "clinically_backed_collage_7Emc4p": {
-      "type": "clinically-backed-collage",
+    "clinically_backed_ingredients_QBef3R": {
+      "type": "clinically-backed-ingredients",
       "blocks": {
-        "ingredient_RJAF7A": {
+        "ingredient_wYDiBU": {
           "type": "ingredient",
           "settings": {
             "title": "{{ product.metafields.custom.key_ingredients_blocks_1.value.header.value }}",
-            "subtitle": "{{ product.metafields.custom.key_ingredients_blocks_1.value.subtext.value }}",
+            "subline": "{{ product.metafields.custom.key_ingredients_blocks_1.value.subtext.value }}",
+            "body": "{{ product.metafields.custom.key_ingredients_blocks_1.value.description | metafield_tag }}",
             "image": "{{ product.metafields.custom.key_ingredients_blocks_1.value.image.value }}",
-            "image_alt": "Ingredient",
-            "footer_heading": "{{ product.metafields.custom.key_ingredients_blocks_1.value.essential_text.value }}",
-            "footer_text": "{{ product.metafields.custom.key_ingredients_blocks_1.value.essential_subtext.value }}"
+            "tag_1": "Brightening",
+            "tag_2": "Tone-evening"
           }
         },
-        "ingredient_6VMCRP": {
+        "ingredient_iJgyaj": {
           "type": "ingredient",
           "settings": {
             "title": "{{ product.metafields.custom.key_ingredients_blocks_2.value.header.value }}",
-            "subtitle": "{{ product.metafields.custom.key_ingredients_blocks_2.value.subtext.value }}",
+            "subline": "{{ product.metafields.custom.key_ingredients_blocks_2.value.subtext.value }}",
+            "body": "{{ product.metafields.custom.key_ingredients_blocks_2.value.description | metafield_tag }}",
             "image": "{{ product.metafields.custom.key_ingredients_blocks_2.value.image.value }}",
-            "image_alt": "Ingredient",
-            "footer_heading": "{{ product.metafields.custom.key_ingredients_blocks_2.value.essential_text.value }}",
-            "footer_text": "{{ product.metafields.custom.key_ingredients_blocks_2.value.essential_subtext.value }}"
+            "tag_1": "Brightening",
+            "tag_2": "Tone-evening"
           }
         },
-        "ingredient_hYefJX": {
+        "ingredient_N99A3r": {
           "type": "ingredient",
           "settings": {
             "title": "{{ product.metafields.custom.key_ingredients_blocks_3.value.header.value }}",
-            "subtitle": "{{ product.metafields.custom.key_ingredients_blocks_3.value.subtext.value }}",
+            "subline": "{{ product.metafields.custom.key_ingredients_blocks_3.value.subtext.value }}",
+            "body": "{{ product.metafields.custom.key_ingredients_blocks_3.value.description | metafield_tag }}",
             "image": "{{ product.metafields.custom.key_ingredients_blocks_3.value.image.value }}",
-            "image_alt": "Ingredient",
-            "footer_heading": "{{ product.metafields.custom.key_ingredients_blocks_3.value.essential_text.value }}",
-            "footer_text": "{{ product.metafields.custom.key_ingredients_blocks_3.value.essential_subtext.value }}"
+            "tag_1": "Brightening",
+            "tag_2": "Tone-evening"
           }
         },
-        "ingredient_CJhCkw": {
+        "ingredient_GmFUke": {
           "type": "ingredient",
           "settings": {
             "title": "{{ product.metafields.custom.key_ingredients_blocks_4.value.header.value }}",
-            "subtitle": "{{ product.metafields.custom.key_ingredients_blocks_4.value.subtext.value }}",
+            "subline": "{{ product.metafields.custom.key_ingredients_blocks_4.value.subtext.value }}",
+            "body": "<p>{{ product.metafields.custom.key_ingredients_blocks_4.value.description | metafield_tag }}</p>",
             "image": "{{ product.metafields.custom.key_ingredients_blocks_4.value.image.value }}",
-            "image_alt": "Ingredient",
-            "footer_heading": "{{ product.metafields.custom.key_ingredients_blocks_4.value.essential_text.value }}",
-            "footer_text": "{{ product.metafields.custom.key_ingredients_blocks_4.value.essential_subtext.value }}"
+            "tag_1": "Brightening",
+            "tag_2": "Tone-evening"
           }
         }
       },
       "block_order": [
-        "ingredient_RJAF7A",
-        "ingredient_6VMCRP",
-        "ingredient_hYefJX",
-        "ingredient_CJhCkw"
+        "ingredient_wYDiBU",
+        "ingredient_iJgyaj",
+        "ingredient_N99A3r",
+        "ingredient_GmFUke"
       ],
-      "name": "Clinically Backed",
+      "name": "Clinically backed Ing",
       "settings": {
-        "heading": "Clinically backed  ingredients",
-        "subheading": "Each Koric Cleansing Bar is formulated with clinically validated actives that do more than cleanse — they repair, brighten, and balance the skin barrier."
+        "heading": "Clinically backed ingredients",
+        "description": "Each Koric Cleansing Bar is formulated with clinically validated actives that do more than cleanse: they repair, brighten, and balance the skin barrier.",
+        "bg-color": "#eaf2fb"
       }
     },
     "responsive_banner_RdrLHj": {
@@ -924,7 +925,7 @@
     "main",
     "visible_radiance_xwx6tw",
     "image_collage_3up_NjCEep",
-    "clinically_backed_collage_7Emc4p",
+    "clinically_backed_ingredients_QBef3R",
     "responsive_banner_RdrLHj",
     "1762243505622773bc",
     "product_recommendations_qggXJq"

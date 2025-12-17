@@ -79,19 +79,19 @@
       alt="{{ b.image_alt | escape }}"
       width="{{ b.image.width }}"
       height="{{ b.image.height }}"
-      class="relative inset-0 w-full flex-1 object-cover"
+      class="relative inset-0 w-full flex-1 object-cover bg-[rgba(255,255,255,0.12)]"
       loading="lazy">
   {% else %}
     <div class="absolute inset-0 bg-gray-200"></div>
   {% endif %}
 
   {% if b.title != blank or b.text != blank or b.cta_label != blank %}
-    <div class="pointer-events-none absolute bottom-0 pt-6 pr-6 pb-4 pl-6 w-full">
+    <div class="pointer-events-none absolute bottom-0 pt-6 pr-6 pb-4 pl-6 w-full backdrop-blur-[14px] border border-[rgba(255,255,255,0.18)] rounded-[18px] shadow-[0_8px_30px_rgba(0,0,0,0.18)]">
       {% if b.title != blank %}
-        <h3 class="text-[#232323]! text-[16px]! font-bold! leading-normal uppercase">{{ b.title }}</h3>
+        <h3 class="text-[#232323]! text-[16px]! font-bold! leading-normal uppercase line-clamp-1">{{ b.title }}</h3>
       {% endif %}
       {% if b.text != blank %}
-        <p class="mt-2 text-[#414141]! text-[13px]! font-normal! leading-[17px] max-w-full tracking-[0.48px] min-h-[56px] group-hover:max-w-[260px]">{{ b.text }}</p>
+        <p class="mt-2 text-[#414141]! text-[13px]! font-normal! leading-[17px] max-w-full tracking-[0.48px] group-hover:max-w-[260px] mb-4 line-clamp-2 overflow-hidden">{{ b.text }}</p>
       {% endif %}
       {% if b.cta_label != blank %}
         <div class="pointer-events-auto  group-hover:mt-0">

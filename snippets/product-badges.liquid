@@ -1,0 +1,39 @@
+<div class="flex justify-between">
+    {% if product.tags contains 'bestseller' %}
+    <span
+        class="inline-block bg-[#F5FFD5] text-[#1E1E1E] text-[11px] font-semibold px-2.5 py-[5px] rounded-full leading-normal max-w-[75px]  whitespace-nowrap text-center shadow-[0_1px_1px_0_rgba(192,178,178,0.25)] lg:mb-0 mb-5">
+        Bestseller
+    </span>
+    {% elsif product.tags contains 'Exclusive' %}
+    <span
+        class="inline-block bg-[#E8D7EC] text-[#1E1E1E] text-[11px] font-semibold px-2.5 py-[5px] rounded-full leading-normal max-w-[75px]  whitespace-nowrap text-center shadow-[0_1px_1px_0_rgba(192,178,178,0.25)] lg:mb-0 mb-5">
+        Exclusive
+    </span>
+    {% elsif product.tags contains 'Popular Choice' %}
+    <span
+        class="inline-block bg-[#EADCD9] text-[#1E1E1E] text-[11px] font-semibold px-2.5 py-[5px] rounded-full leading-normal max-w-[100px]  whitespace-nowrap text-center shadow-[0_1px_1px_0_rgba(192,178,178,0.25)] lg:mb-0 mb-5">
+        Popular Choice
+    </span>
+    {% endif %}
+    {% if product.tags contains 'Brightening Complex' %}
+    <span
+        class="inline-block bg-[#F7F5F2] text-[#3C3A3A] text-[11px] font-semibold px-2.5 py-[5px] rounded-full leading-normal max-w-[135px]  whitespace-nowrap text-center shadow-[0_1px_1px_0_rgba(192,178,178,0.25)] lg:mb-0 mb-5">
+        Brightening Complex
+    </span>
+    {% elsif product.tags contains 'Clarifying Complex' %}
+    <span
+        class="inline-block bg-[#F7F5F2] text-[#3C3A3A] text-[11px] font-semibold px-2.5 py-[5px] rounded-full leading-normal max-w-[135px]  whitespace-nowrap text-center shadow-[0_1px_1px_0_rgba(192,178,178,0.25)] lg:mb-0 mb-5">
+        Clarifying Complex
+    </span>
+    {% elsif product.tags contains 'Hydra-Barrier Complex' %}
+    <span
+        class="inline-block bg-[#F7F5F2] text-[#3C3A3A] text-[11px] font-semibold px-2.5 py-[5px] rounded-full leading-normal max-w-[135px]  whitespace-nowrap text-center shadow-[0_1px_1px_0_rgba(192,178,178,0.25)] lg:mb-0 mb-5">
+        Hydra-Barrier Complex
+    </span>
+    {% elsif product.tags contains 'Renewal Complex' %}
+    <span
+        class="inline-block bg-[#F7F5F2] text-[#3C3A3A] text-[11px] font-semibold px-2.5 py-[5px] rounded-full leading-normal max-w-[135px]  whitespace-nowrap text-center shadow-[0_1px_1px_0_rgba(192,178,178,0.25)] lg:mb-0 mb-5">
+        Renewal Complex
+    </span>
+    {% endif %}
+</div>

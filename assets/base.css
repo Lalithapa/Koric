@@ -77,10 +77,10 @@ transition: background-color 0.3s ease, padding 0.5s ease;
  .menu-list__list-item.menu-list__list-item-8 ,.menu-list__list-item.menu-list__list-item-3,.menu-list__list-item.menu-list__list-item-4,.menu-list__list-item.menu-list__list-item-5,.menu-list__list-item.menu-list__list-item-6,.menu-list__list-item.menu-list__list-item-7{
     display: none !important;
   }
- .header.custom__style .header__columns{
+ /* .header.custom__style .header__columns{
   height: 70px;
   --padding-block-start:0px;
- }
+ } */
 .header-logo__image-container,
 .header__column.header__column--right {
   transition:

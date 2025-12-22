@@ -49,10 +49,10 @@
       flex justify-center items-center
       px-2.5 py-[7px]">
       <span class="text-[12px]">Save </span> {{
-        product.compare_at_price
-        | minus: product.price
+        selected_variant.compare_at_price
+        | minus: selected_variant.price
         | times: 100.0
-        | divided_by: product.price
+        | divided_by: selected_variant.price
         | money_without_currency
         | times: 100
         | remove: '.0'

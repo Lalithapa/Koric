@@ -5,7 +5,7 @@
   - Mobile: stacks (image on top, content below)
 {% endcomment %}
 
-<section id="radiance-{{ section.id }}" class="w-full mb-25 lg:mb-30" style="background-color: {{ section.settings.bg | default: '#274b6b' }}">
+<section id="radiance-{{ section.id }}" class="w-full mb-16 lg:mb-30" style="background-color: {{ section.settings.bg | default: '#274b6b' }}">
   <div class="mx-auto section section--page-width py-16">
 
     <!-- Top row: heading + browse -->
@@ -93,7 +93,7 @@
                     </span>
                   {% endif %}
                   <div class="flex justify-between items-center">
-                    <span class="text-[15px] whitespace-nowrap md:text-[18px] font-[Groteska] font-medium leading-snug text-white">{{ b.title }}</span>
+                    <span class="text-[15px] md:text-[18px] text-start font-[Groteska] font-medium leading-snug text-white">{{ b.title }}</span>
                   <span id="icon-{{ forloop.index }}" class="transition-transform duration-300">
                     {% if is_open %}
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="w-4 h-4">

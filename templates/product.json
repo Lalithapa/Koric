@@ -661,10 +661,9 @@
           "settings": {
             "title": "{{ product.metafields.custom.key_ingredients_blocks_1.value.header.value }}",
             "subline": "{{ product.metafields.custom.key_ingredients_blocks_1.value.subtext.value }}",
-            "body": "{{ product.metafields.custom.key_ingredients_blocks_1.value.description | metafield_tag }}",
+            "body": "<p>{{ product.metafields.custom.key_ingredients_blocks_1.value.description | metafield_tag }}</p>",
             "image": "{{ product.metafields.custom.key_ingredients_blocks_1.value.image.value }}",
-            "tag_1": "Brightening",
-            "tag_2": "Tone-evening"
+            "tags": "{{ product.metafields.custom.key_ingredients_blocks_1.value.tags | metafield_text }}"
           }
         },
         "ingredient_iJgyaj": {
@@ -674,8 +673,7 @@
             "subline": "{{ product.metafields.custom.key_ingredients_blocks_2.value.subtext.value }}",
             "body": "{{ product.metafields.custom.key_ingredients_blocks_2.value.description | metafield_tag }}",
             "image": "{{ product.metafields.custom.key_ingredients_blocks_2.value.image.value }}",
-            "tag_1": "Brightening",
-            "tag_2": "Tone-evening"
+            "tags": "{{ product.metafields.custom.key_ingredients_blocks_2.value.tags | metafield_text }}"
           }
         },
         "ingredient_N99A3r": {
@@ -685,8 +683,7 @@
             "subline": "{{ product.metafields.custom.key_ingredients_blocks_3.value.subtext.value }}",
             "body": "{{ product.metafields.custom.key_ingredients_blocks_3.value.description | metafield_tag }}",
             "image": "{{ product.metafields.custom.key_ingredients_blocks_3.value.image.value }}",
-            "tag_1": "Brightening",
-            "tag_2": "Tone-evening"
+            "tags": "{{ product.metafields.custom.key_ingredients_blocks_3.value.tags | metafield_text }}"
           }
         },
         "ingredient_GmFUke": {
@@ -694,10 +691,19 @@
           "settings": {
             "title": "{{ product.metafields.custom.key_ingredients_blocks_4.value.header.value }}",
             "subline": "{{ product.metafields.custom.key_ingredients_blocks_4.value.subtext.value }}",
-            "body": "<p>{{ product.metafields.custom.key_ingredients_blocks_4.value.description | metafield_tag }}</p>",
+            "body": "{{ product.metafields.custom.key_ingredients_blocks_4.value.description | metafield_tag }}",
             "image": "{{ product.metafields.custom.key_ingredients_blocks_4.value.image.value }}",
-            "tag_1": "Brightening",
-            "tag_2": "Tone-evening"
+            "tags": "{{ product.metafields.custom.key_ingredients_blocks_4.value.tags | metafield_text }}"
+          }
+        },
+        "ingredient_c8jdgk": {
+          "type": "ingredient",
+          "settings": {
+            "title": "{{ product.metafields.custom.key_ingredients_blocks_5.value.header.value }}",
+            "subline": "{{ product.metafields.custom.key_ingredients_blocks_5.value.subtext.value }}",
+            "body": "{{ product.metafields.custom.key_ingredients_blocks_5.value.description | metafield_tag }}",
+            "image": "{{ product.metafields.custom.key_ingredients_blocks_5.value.image.value }}",
+            "tags": "{{ product.metafields.custom.key_ingredients_blocks_5.value.tags | metafield_text }}"
           }
         }
       },
@@ -705,7 +711,8 @@
         "ingredient_wYDiBU",
         "ingredient_iJgyaj",
         "ingredient_N99A3r",
-        "ingredient_GmFUke"
+        "ingredient_GmFUke",
+        "ingredient_c8jdgk"
       ],
       "name": "Clinically backed Ing",
       "settings": {

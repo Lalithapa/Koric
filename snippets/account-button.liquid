@@ -40,8 +40,14 @@
       class="account-button__icon"
       aria-hidden="true"
     >
-      {{- 'icon-account.svg' | inline_asset_content -}}
+      {% comment %} {{- 'icon-account.svg' | inline_asset_content -}}  {% endcomment %}
+     <svg xmlns="http://www.w3.org/2000/svg" width="19" height="21" viewBox="0 0 19 21" fill="none">
+      <path d="M17.4785 19.5257H1.47852C1.20237 19.5257 0.977302 19.3015 1.00233 19.0265C1.2447 16.3628 3.38278 11.5257 9.47852 11.5257C15.5743 11.5257 17.7123 16.3628 17.9547 19.0265C17.9797 19.3015 17.7547 19.5257 17.4785 19.5257Z" stroke="#F7F5F2" stroke-width="2"/>
+      <path d="M12.9785 4.5C12.9785 2.5 11.4785 0.999995 9.47852 1C7.47852 1 5.97852 2.5 5.97852 4.5C5.97852 6.5 7.68616 8 9.47852 8C11.2709 8 12.9785 6.5 12.9785 4.5Z" stroke="#F7F5F2" stroke-width="2"/>
+      </svg>
     </span>
+
+    
   {%- endif -%}
 </{{ tag }}>
 

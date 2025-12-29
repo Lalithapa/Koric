@@ -9,9 +9,9 @@
  */
 {
   "current": {
-    "logo": "shopify://shop_images/Koric_logo-Deep_blue.png",
+    "logo": "shopify://shop_images/Koric_logo-sky_blue.png",
     "logo_inverse": "shopify://shop_images/Koric_logo-sky_blue.png",
-    "logo_height": 40,
+    "logo_height": 33,
     "logo_height_mobile": 24,
     "favicon": "shopify://shop_images/Koric_logo_mark-Deep_blue.png",
     "type_body_font": "inter_n4",
@@ -71,6 +71,7 @@
     "currency_code_enabled_product_pages": false,
     "currency_code_enabled_product_cards": false,
     "currency_code_enabled_cart_items": false,
+    "empty_state_collection": "all-product",
     "product_corner_radius": 0,
     "card_corner_radius": 4,
     "show_variant_image": false,
@@ -408,9 +409,9 @@
       },
       "scheme-db731536-ed81-41f6-b39a-854b34dfb80e": {
         "settings": {
-          "background": "#def6ff",
+          "background": "#add1f2",
           "foreground_heading": "#000000",
-          "foreground": "#273e64",
+          "foreground": "#162a3d",
           "primary": "#000000cf",
           "primary_hover": "#000000",
           "border": "#0000000f",

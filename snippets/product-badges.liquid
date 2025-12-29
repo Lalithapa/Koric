@@ -1,5 +1,5 @@
 {%  capture label_bagde_styling %} 
-   inline-block text-[11px] font-semibold px-2.5 py-[5px] rounded-full leading-normal{% unless template contains 'product' %} max-w-[75px] lg:mb-0 mb-5 {% else %} bg-[#224767]! text-white! mt-6 {% endunless %} whitespace-nowrap text-center shadow-[0_1px_1px_0_rgba(192,178,178,0.25)]
+   inline-block text-[11px] font-semibold px-2.5 py-[5px] rounded-full leading-normal{% unless template contains 'product' %} lg:mb-0 mb-5 {% else %} bg-[#224767]! text-white! mt-6 {% endunless %} whitespace-nowrap text-center shadow-[0_1px_1px_0_rgba(192,178,178,0.25)]
  {% endcapture %}
 <div class="flex{% unless template contains 'product' %} justify-between{% endunless %}">
     {% if product.tags contains 'bestseller' %}

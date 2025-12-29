@@ -350,7 +350,7 @@
         "tab_item_hyVHJ7": {
           "type": "tab_item",
           "settings": {
-            "tab_title": "pH-Balanced Formula",
+            "tab_title": "pH-BALANCED FORMULA",
             "image": "shopify://shop_images/pH-Balanced.jpg",
             "bottom_text": "<span style=\"\n   background: linear-gradient(90deg, #2A6DCA 43.75%, #A3C3ED 100%);\nbackground-clip: text;\n-webkit-background-clip: text;\n-webkit-text-fill-color: transparent;\nfont-family: 'Wittgenstein';\n\n  \">Formulated at a skin <br>friendly pH <span class=\"ph-value\">[7–8] </span>to maintain your skin’s natural balance</span><br>\n<span class=\"ph-value\" style=\" background: linear-gradient(90deg, #2A6DCA 43.75%, #A3C3ED 100%);\nbackground-clip: text;\n-webkit-background-clip: text;\n-webkit-text-fill-color: transparent;font-style: normal;font-family: 'Wittgenstein';\n\">— unlike high-alkaline soaps</span>"
           }

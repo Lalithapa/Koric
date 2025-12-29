@@ -20,7 +20,10 @@
         aria-hidden="true"
         class="svg-wrapper"
       >
-        {{ 'icon-search.svg' | inline_asset_content }}
+        {% comment %} {{ 'icon-search.svg' | inline_asset_content }}  {% endcomment %}
+          <svg xmlns="http://www.w3.org/2000/svg" width="19" height="18" viewBox="0 0 19 18" fill="none">
+        <path d="M13.6647 12.9081L17.7998 16.8M13.6647 6.85404C13.6647 10.1976 10.7848 12.9081 7.23224 12.9081C3.6797 12.9081 0.799805 10.1976 0.799805 6.85404C0.799805 3.51048 3.6797 0.799988 7.23224 0.799988C10.7848 0.799988 13.6647 3.51048 13.6647 6.85404Z" stroke="#F7F5F2" stroke-width="1.6" stroke-linecap="round"/>
+      </svg> 
       </span>
     </button>
   </search-button>
